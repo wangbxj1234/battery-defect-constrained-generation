@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inpaint Anomaly Baseline Gallery</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; background: #111; color: #eee; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 12px; }
+    img { width: 100%; border: 1px solid #333; background: #000; }
+    figure { margin: 0; }
+    figcaption { font-size: 12px; color: #aaa; margin-top: 4px; }
+    .card { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #333; }
+    h1, h3 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <h1>Inpaint Anomaly Baseline</h1>
+  <p>Samples=6, mean_outside_mae=0.0024, mean_outside_ssim=0.9956, mean_inside_score=0.1836, mean_mask_iou=0.3806</p>
+  
+            <article class="card">
+              <header>
+                <h3>Sample 000 · kontext_reference_inpaint · flux-kontext-inpaint</h3>
+                <p>outside_mae=0.0019, outside_ssim=0.9971,
+                   inside_score=0.1785, mask_iou=0.4531</p>
+              </header>
+              <div class="grid">
+                <figure><img src="sample_000_normal.png" alt="normal"><figcaption>Normal</figcaption></figure>
+                <figure><img src="sample_000_mask_overlay.png" alt="mask"><figcaption>Mask overlay</figcaption></figure>
+                <figure><img src="sample_000_generated.png" alt="generated"><figcaption>Generated</figcaption></figure>
+                <figure><img src="sample_000_diff_heatmap.png" alt="diff"><figcaption>Diff heatmap</figcaption></figure>
+              </div>
+            </article>
+            
+            <article class="card">
+              <header>
+                <h3>Sample 001 · kontext_reference_inpaint · flux-kontext-inpaint</h3>
+                <p>outside_mae=0.0029, outside_ssim=0.9980,
+                   inside_score=0.1388, mask_iou=0.4013</p>
+              </header>
+              <div class="grid">
+                <figure><img src="sample_001_normal.png" alt="normal"><figcaption>Normal</figcaption></figure>
+                <figure><img src="sample_001_mask_overlay.png" alt="mask"><figcaption>Mask overlay</figcaption></figure>
+                <figure><img src="sample_001_generated.png" alt="generated"><figcaption>Generated</figcaption></figure>
+                <figure><img src="sample_001_diff_heatmap.png" alt="diff"><figcaption>Diff heatmap</figcaption></figure>
+              </div>
+            </article>
+            
+            <article class="card">
+              <header>
+                <h3>Sample 002 · kontext_reference_inpaint · flux-kontext-inpaint</h3>
+                <p>outside_mae=0.0034, outside_ssim=0.9976,
+                   inside_score=0.1755, mask_iou=0.1156</p>
+              </header>
+              <div class="grid">
+                <figure><img src="sample_002_normal.png" alt="normal"><figcaption>Normal</figcaption></figure>
+                <figure><img src="sample_002_mask_overlay.png" alt="mask"><figcaption>Mask overlay</figcaption></figure>
+                <figure><img src="sample_002_generated.png" alt="generated"><figcaption>Generated</figcaption></figure>
+                <figure><img src="sample_002_diff_heatmap.png" alt="diff"><figcaption>Diff heatmap</figcaption></figure>
+              </div>
+            </article>
+            
+            <article class="card">
+              <header>
+                <h3>Sample 003 · kontext_reference_inpaint · flux-kontext-inpaint</h3>
+                <p>outside_mae=0.0020, outside_ssim=0.9859,
+                   inside_score=0.2388, mask_iou=0.7059</p>
+              </header>
+              <div class="grid">
+                <figure><img src="sample_003_normal.png" alt="normal"><figcaption>Normal</figcaption></figure>
+                <figure><img src="sample_003_mask_overlay.png" alt="mask"><figcaption>Mask overlay</figcaption></figure>
+                <figure><img src="sample_003_generated.png" alt="generated"><figcaption>Generated</figcaption></figure>
+                <figure><img src="sample_003_diff_heatmap.png" alt="diff"><figcaption>Diff heatmap</figcaption></figure>
+              </div>
+            </article>
+            
+            <article class="card">
+              <header>
+                <h3>Sample 004 · kontext_reference_inpaint · flux-kontext-inpaint</h3>
+                <p>outside_mae=0.0021, outside_ssim=0.9981,
+                   inside_score=0.2462, mask_iou=0.0959</p>
+              </header>
+              <div class="grid">
+                <figure><img src="sample_004_normal.png" alt="normal"><figcaption>Normal</figcaption></figure>
+                <figure><img src="sample_004_mask_overlay.png" alt="mask"><figcaption>Mask overlay</figcaption></figure>
+                <figure><img src="sample_004_generated.png" alt="generated"><figcaption>Generated</figcaption></figure>
+                <figure><img src="sample_004_diff_heatmap.png" alt="diff"><figcaption>Diff heatmap</figcaption></figure>
+              </div>
+            </article>
+            
+            <article class="card">
+              <header>
+                <h3>Sample 005 · kontext_reference_inpaint · flux-kontext-inpaint</h3>
+                <p>outside_mae=0.0022, outside_ssim=0.9970,
+                   inside_score=0.1241, mask_iou=0.5118</p>
+              </header>
+              <div class="grid">
+                <figure><img src="sample_005_normal.png" alt="normal"><figcaption>Normal</figcaption></figure>
+                <figure><img src="sample_005_mask_overlay.png" alt="mask"><figcaption>Mask overlay</figcaption></figure>
+                <figure><img src="sample_005_generated.png" alt="generated"><figcaption>Generated</figcaption></figure>
+                <figure><img src="sample_005_diff_heatmap.png" alt="diff"><figcaption>Diff heatmap</figcaption></figure>
+              </div>
+            </article>
+            
+</body>
+</html>

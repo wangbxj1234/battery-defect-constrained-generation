@@ -1,0 +1,188 @@
+\documentclass[10pt,aspectratio=169]{ctexbeamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{array}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+\title[缺陷数据增强 Agent]{电池涂层缺陷数据增强 Agent}
+\subtitle{从干净图像生成带 mask / bbox / YOLO 标签的缺陷样本}
+\author{Battery Defect Constrained Generation}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{center}
+  \footnotesize
+  关键词：真实缺陷模板迁移、FLUX Kontext 重绘、闭环评估优化、LPIPS 真实感量化、标准化数据集构建。
+  \end{center}
+\end{frame}
+
+\begin{frame}{1. 项目概述与核心成果}
+  \small
+  本项目构建了一条端到端、高度自动化的缺陷数据生成流水线，旨在解决工业场景下缺陷样本稀缺的问题：
+  \vspace{4pt}
+  \begin{columns}[T]
+    \begin{column}{0.24\textwidth}
+      \begin{block}{输入端}
+      \centering
+      \footnotesize 干净涂层基准图\\
+      真实缺陷裁剪图\\
+      缺陷 mask 与类别
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{核心生成}
+      \centering
+      \footnotesize 缺陷位置随机迁移\\
+      FLUX Kontext 智能重绘\\
+      多轮自适应重试优选
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{质量筛选}
+      \centering
+      \footnotesize diff-IoU 结构评估\\
+      内部 MAE 显著性\\
+      外部 SSIM 背景保持\\
+      LPIPS 真实感量化
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{标准化输出}
+      \centering
+      \footnotesize 高质量生成图\\
+      像素级 tight mask\\
+      bbox / YOLO 标签\\
+      多维评估溯源记录
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{6pt}
+  \begin{alertblock}{数据产出规模}
+  基于 36 张无缺陷基准图，通过 5 种变体策略，成功生成 \textbf{180 张} 高质量缺陷增强图像。每张图像均配备像素级 mask、bbox、YOLO 标准标签、完整的溯源记录及多维度质量评估分数。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{2. 传统数据增强的局限与本项目解决方案}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{“物理贴图”与直接生成的局限}
+      \begin{itemize}
+        \item \textbf{物理贴图（Copy-Paste）}：光照色彩割裂，边缘生硬，会导致检测模型学到“拼接痕迹”而非缺陷特征（Shortcut Learning）。
+        \item \textbf{直接端到端生成}：缺陷特征不可控，易退化为背景噪声；生成位置不可控，导致标注信息（mask/bbox）失效。
+      \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{本项目的解决思路}
+      \begin{itemize}
+        \item 引入真实缺陷模板，确保生成的形态百分百准确可控。
+        \item 利用 FLUX Kontext 模型进行重绘，消除“贴图感”，实现缺陷与背景的自然融合。
+        \item 将“物理贴图”作为打分标准和结构约束，而非最终产物。
+      \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3. 数据生成流水线架构}
+  \begin{center}
+    \includegraphics[width=0.99\textwidth,height=0.74\textheight,keepaspectratio]{../../workflow2.jpg}
+  \end{center}
+  \vspace{-2pt}
+  \footnotesize
+  系统架构分为三大模块：输入端（基准图与缺陷模板）、核心处理引擎（涵盖位置迁移、智能重绘、多维评估与优选）以及输出端（标准化训练数据集）。底层支持并行计算、数据合并与效果对比分析。
+\end{frame}
+
+\begin{frame}{4. 关键设计一：构建可量化的生成目标}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \begin{block}{真实缺陷模板提取}
+      \begin{itemize}
+        \item 来源于真实的缺陷裁剪图像。
+        \item 同步提取并保存二值化 mask。
+        \item 完整保留缺陷类型等元数据。
+      \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{目标位置迁移}
+      \begin{itemize}
+        \item 对模板进行翻转、旋转及缩放增强。
+        \item 在基准图上合理采样新的边界框。
+        \item 生成目标位置的 target mask 与 YOLO 标签。
+      \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{物理贴图（仅作为标尺）}
+      \begin{itemize}
+        \item 将真实缺陷直接映射至目标位置（物理贴图）。
+        \item 不作为最终产物，仅用于估计 IoU 理论上限。
+        \item 作为 LPIPS 真实感距离计算的基准，指导大模型融合。
+      \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{4pt}
+  \begin{alertblock}{核心优势}
+  通过物理贴图（对齐参考图像）与目标 mask，我们将生成质量的评估从主观的视觉判断转化为客观的量化打分。大模型被要求在形态绝对准确的基础上，彻底消除物理贴图的生硬感。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{5. 关键设计二：基于闭环反馈的 Prompt 优化智能体}
+  \begin{center}
+    \includegraphics[width=0.94\textwidth,height=0.70\textheight,keepaspectratio]{../../workflow1.jpg}
+  \end{center}
+  \vspace{-2pt}
+  \footnotesize
+  针对每个目标区域，系统采用“生成 $\rightarrow$ 评估 $\rightarrow$ 失败诊断 $\rightarrow$ 策略调整（Prompt/参数/随机种子） $\rightarrow$ 重新生成”的闭环迭代机制。该智能体确保缺陷精确生成于目标 mask 内，并最大程度保持背景的完整性。
+\end{frame}
+
+\begin{frame}{6. 关键设计三：多维度的质量评估与筛选机制}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{结构准确性评估}
+      \begin{itemize}
+        \item \textbf{diff-IoU}：评估生成差异区域与目标 mask 的重合度。
+        \item \textbf{内部 MAE / 对比度}：验证 mask 内部是否成功生成显著缺陷特征。
+        \item \textbf{外部 SSIM}：确保 mask 外部背景区域未被破坏。
+      \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{纹理真实感评估}
+      \begin{itemize}
+        \item 重建对齐的真实参考图像。
+        \item 提取生成的缺陷区域与真实参考区域。
+        \item 采用 LPIPS 算法进行评分，数值越低代表纹理越逼真。
+      \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{4pt}
+  \begin{alertblock}{优选策略}
+  首先剔除结构指标不达标的生成结果；其次在合格样本中优选 LPIPS 得分最低（最真实）的图像；最后通过可检测性、边缘连续性及 LPIPS 阈值进行严格的质量把控。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[plain]
+  \centering\includegraphics[width=\paperwidth,height=\paperheight]{realism_beforeafter/realism_report_zh_assets/ppt_Surface_Crack_image_2085_placement_grid.png}
+\end{frame}
+
+\begin{frame}[plain]
+  \centering\includegraphics[width=\paperwidth,height=\paperheight]{realism_beforeafter/realism_report_zh_assets/ppt_Pinhole_image_1588_placement_grid.png}
+\end{frame}
+
+\begin{frame}[plain]
+  \centering\includegraphics[width=\paperwidth,height=\paperheight]{realism_beforeafter/realism_report_zh_assets/ppt_unclassified_image_146_placement_grid.png}
+\end{frame}
+
+\end{document}

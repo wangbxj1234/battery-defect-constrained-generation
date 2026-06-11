@@ -1,0 +1,112 @@
+\documentclass[11pt,aspectratio=169]{ctexbeamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+\title[复合 Prompt Agent]{电池涂层缺陷生成：复合 Prompt Agent 智能体}
+\subtitle{FLUX Kontext 参考缺陷迁移 $\cdot$ 自适应重生成}
+\author{Battery Defect Constrained Generation}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{center}
+  \footnotesize 同口径 Mask-IoU：历史 \textbf{0.24--0.28} $\;\rightarrow\;$ 复合 Agent \textbf{0.55--0.59}（约 \textbf{2$\times$}）
+  \end{center}
+\end{frame}
+
+\begin{frame}{1. 问题与诊断}
+  \begin{block}{现象}
+  历史四套 prompt 策略（default / typed / strong\_edit / reference\_calibrated）在 n20 同一批 pair 上，
+  检测器口径 Mask-IoU 全部卡在 \textbf{0.24--0.29}，调 prompt 文字几乎无改善。
+  \end{block}
+  \begin{block}{根因（量化）}
+  \begin{itemize}
+    \item 生成缺陷 mask 内 \texttt{inside\_mae} $\approx$ \textbf{1--3} 灰阶，而真实参考缺陷 $\approx$ \textbf{21}。
+    \item 即模型\textbf{几乎没有在 mask 内画出缺陷} $\Rightarrow$ diff 伪掩码不触发 $\Rightarrow$ IoU 低。
+  \end{itemize}
+  \end{block}
+  \begin{alertblock}{结论}
+  模型本就具备生成能力，是 \textbf{prompt / 生成参数策略} 没把能力逼出来。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{2. 方法：复合 Agent 工作流}
+  \begin{center}
+  \small 每张图：\textbf{生成 $\rightarrow$ 评估缺陷指标 $\rightarrow$ 指标差则换更合适 prompt $\rightarrow$ 重生成}
+  \end{center}
+  \vspace{2pt}
+  \begin{center}
+    \includegraphics[width=0.96\textwidth]{assets/workflow.jpg}
+  \end{center}
+\end{frame}
+
+\begin{frame}{3. 关键技术点}
+  \begin{itemize}
+    \item \textbf{对比式负向提示（核心杠杆）}：负向 prompt 指向「干净、无缺陷涂层」并开启真实 CFG，
+          把生成\textbf{推离正常、推向缺陷}。实测 \texttt{inside\_mae} 1.3 $\rightarrow$ \textbf{52}，单图 IoU 0.19 $\rightarrow$ \textbf{0.63}。
+    \item \textbf{可达上限 + 归一化目标}：每图把真实缺陷贴进 mask 用同一指标打分得 ceiling，
+          目标 $=0.7\times$ceiling，避免对不可达样本死磕。
+    \item \textbf{失败分类自适应升级}：weak（太弱）/ overflow（溢出）/ mislocated（错位）
+          $\rightarrow$ 分别调强度档位、收紧编辑区、换 seed。
+    \item \textbf{best-of-n + 早停}：达标即停，否则按复合分数（IoU 为主、SSIM 惩罚破坏）取最优 attempt。
+    \item \textbf{Hybrid 可选 VLM 评论器}：可加载则参与改写，不可用自动回退纯规则。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{4. 结果（同口径 detector Mask-IoU）}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tabular}{lc}
+        \toprule
+        方法（n20 同批 pair） & Mask-IoU \\
+        \midrule
+        reference\_calibrated\_v3 & 0.240 \\
+        typed & 0.245 \\
+        strong\_edit & 0.284 \\
+        \midrule
+        \textbf{复合 Agent (n20)} & \textbf{0.593} \\
+        \textbf{复合 Agent (n48 并行)} & \textbf{0.552} \\
+        \bottomrule
+      \end{tabular}
+      \\[4pt]
+      {\footnotesize 相对最优历史策略提升约 \textbf{2.1$\times$}，相对均值约 \textbf{2.3$\times$}。}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{n48 关键指标}
+      \begin{itemize}
+        \item 首次尝试 IoU 0.435 $\rightarrow$ 采纳 \textbf{0.589}
+        \item 达可达上限的 \textbf{71\%}
+        \item 达标率（$\geq 0.7\times$ceiling）\textbf{46\%}
+        \item 平均 \textbf{3.3} 次/图
+        \item 外部 SSIM \textbf{0.995}（结构保真）
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{5. 并行工程化 $\cdot$ 产物 $\cdot$ 结论}
+  \begin{block}{并行（显存利用）}
+  3 个 worker 分片并行（各自独立 FLUX 管线），显存利用 \textbf{25\% $\rightarrow$ 73\%}（104.9/143\,GB），
+  吞吐约 \textbf{2$\times$}；结束自动合并各 worker manifest 与汇总。
+  \end{block}
+  \begin{block}{产物}
+  \footnotesize
+  代码：\texttt{prompt\_agent.py} / \texttt{vlm\_critic.py} / \texttt{run\_kontext\_prompt\_agent.py} /
+  \texttt{run\_agent\_parallel.py}（71 项测试通过）；
+  数据：含每步轨迹的 \texttt{agent\_manifest.json}+\texttt{summary.json}+gallery；
+  报告：中文 PDF（n20 / n48）+ 对比 JSON。
+  \end{block}
+  \begin{alertblock}{结论与展望}
+  复合 Agent 显著优于任意单一静态 prompt；后续可引入与参考 \texttt{inside\_mae} 匹配的\textbf{真实感联合指标}，
+  在高 IoU 与真实感之间进一步平衡。
+  \end{alertblock}
+\end{frame}
+
+\end{document}

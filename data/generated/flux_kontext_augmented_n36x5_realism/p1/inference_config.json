@@ -1,0 +1,33 @@
+{
+  "paradigm": "defect-placement data augmentation over FLUX Kontext reference inpainting",
+  "model": "black-forest-labs/FLUX.1-Kontext-dev",
+  "normal_root": "data/processed/coatingvision_mvtec/train/good",
+  "real_defect_root": "data/processed/coatingvision_mvtec/test/coating_defect",
+  "real_mask_root": "data/processed/coatingvision_mvtec/ground_truth/coating_defect",
+  "output_root": "data/generated/flux_kontext_augmented_n36x5_realism/p1",
+  "variants_per_image": 5,
+  "num_clean_images": 12,
+  "num_templates": 84,
+  "seed": 5253,
+  "min_mask_fraction": 0.002,
+  "max_mask_fraction": 0.08,
+  "max_bbox_fraction": 0.5,
+  "max_attempts": 5,
+  "ceiling_ratio": 0.7,
+  "base_mask_dilation": 3,
+  "label_diff_quantile": 0.92,
+  "label_dilation": 3,
+  "min_center_distance": 24.0,
+  "max_placement_iou": 0.3,
+  "realism": {
+    "min_inside_peak_score": 0.45,
+    "min_contrast_ratio": 1.5,
+    "max_seam_mae": 14.0,
+    "max_lpips": 0.39,
+    "realism_explore": 1,
+    "lpips_net": "alex",
+    "lpips_pad_frac": 0.25
+  },
+  "rotation": true,
+  "flip": true
+}

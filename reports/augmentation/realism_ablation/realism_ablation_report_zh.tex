@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{margin=1.8cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{tcolorbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtcolorbox{keybox}[1]{colback=teal!6,colframe=teal!55,title=#1,fonttitle=\bfseries}
+\newtcolorbox{plainbox}{colback=black!4,colframe=black!25}
+\title{\textbf{缺陷生成真实感提升（LPIPS 选优 + 门控）\\ 量化报告与多组原缺陷-生成缺陷对照}}
+\author{Battery Defect Constrained Generation}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{plainbox}
+\textbf{一句话总览：}本轮不增加图像数量，而是\textbf{提升每张生成缺陷的真实感}。用 LPIPS（生成缺陷 vs \textbf{对齐的真实缺陷参考}，越低越像真实纹理）作为感知度量，在三尺规可行性筛选\textbf{不变}的前提下，于通过的候选里\textbf{选 LPIPS 最低}者，并加\textbf{真实感硬门控}剔除最不真实的尾部。
+\end{plainbox}
+\section{量化结果（同一 36 源图 $\times$ 5 = 180 变体）}
+\begin{center}\begin{tabular}{lccc}
+\toprule
+ & before & A\_selection & B\_prompt\_seam \\
+\midrule
+LPIPS 均值（vs 对齐真实参考 $\downarrow$） & 0.1535 & 0.1127 & 0.1512 \\
+LPIPS 中位数 & 0.1040 & 0.0704 & 0.1448 \\
+LPIPS p90 & 0.3896 & 0.3087 & 0.2976 \\
+LPIPS 最大值 & 0.6178 & 0.3875 & 0.3890 \\
+LPIPS 标准差 & 0.1559 & 0.1132 & 0.1024 \\
+\midrule
+FID（vs 真实缺陷池 $\downarrow$） & 176.5 & 179.3 & 160.6 \\
+KID（$\downarrow$） & 0.0489 & 0.0562 & 0.0442 \\
+\bottomrule
+\end{tabular}\end{center}
+\textbf{参考基线：}两张\textbf{不同真实缺陷}之间的 LPIPS $\approx$ 0.480（中位 0.486）。
+\begin{keybox}{两个真实感度量给出互补结论}
+\textbf{A（仅选优）}在\textbf{逐样本 LPIPS}（与对齐的硬贴真实参考的像素级保真）上最好——因为它就是按最低 LPIPS 选候选。\textbf{B（真实感提示词 + 羽化接缝融合）}把缺陷\textbf{自然融入}涂层，因而偏离了「硬贴参考」（LPIPS 略升），但在\textbf{分布级 FID/KID}（与真实缺陷总体的相似度）上\textbf{最好}，且分布最紧（std/p90 最低）。换言之：A 最忠于「真实缺陷纹理」，B 最像「真实缺陷总体」、接缝最自然。两者 IoU 均未退化（$\approx$0.468）。
+\end{keybox}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{realism_comparison.png}
+\caption{左：每变体 LPIPS 分布（绿线=真实-vs-真实基线中位）；中：均值；右：FID/KID。}
+\end{figure}
+\newpage
+\section{多组对照：原缺陷图 vs 生成缺陷图}
+\textbf{阅读方式：}每组对应一张干净源图的 5 个变体；每行三图——\textbf{real defect（donor）}=被搬迁的真实缺陷原图特写；\textbf{aligned real ref}=该真实缺陷贴到新位置（LPIPS 的对齐对照目标）；\textbf{generated}=智能体重绘产物。左侧标注变体号、类别、LPIPS、IoU。组按平均 LPIPS 由低到高排列。
+\subsection*{组 1：image\_1741（组均 LPIPS 0.047）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_00_image_1741.png}
+\end{figure}
+\subsection*{组 2：image\_1475（组均 LPIPS 0.061）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_01_image_1475.png}
+\end{figure}
+\subsection*{组 3：image\_1899（组均 LPIPS 0.063）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_02_image_1899.png}
+\end{figure}
+\subsection*{组 4：image\_1888（组均 LPIPS 0.080）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_03_image_1888.png}
+\end{figure}
+\subsection*{组 5：image\_1394（组均 LPIPS 0.085）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_04_image_1394.png}
+\end{figure}
+\subsection*{组 6：image\_1582（组均 LPIPS 0.091）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_05_image_1582.png}
+\end{figure}
+\subsection*{组 7：image\_286（组均 LPIPS 0.093）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_06_image_286.png}
+\end{figure}
+\subsection*{组 8：image\_504（组均 LPIPS 0.097）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_07_image_504.png}
+\end{figure}
+\subsection*{组 9：image\_1095（组均 LPIPS 0.102）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_08_image_1095.png}
+\end{figure}
+\subsection*{组 10：image\_57（组均 LPIPS 0.105）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_09_image_57.png}
+\end{figure}
+\subsection*{组 11：image\_469（组均 LPIPS 0.109）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_10_image_469.png}
+\end{figure}
+\subsection*{组 12：image\_2123（组均 LPIPS 0.114）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_11_image_2123.png}
+\end{figure}
+\subsection*{组 13：image\_2073（组均 LPIPS 0.133）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_12_image_2073.png}
+\end{figure}
+\subsection*{组 14：image\_447（组均 LPIPS 0.135）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_13_image_447.png}
+\end{figure}
+\subsection*{组 15：image\_1313（组均 LPIPS 0.141）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_14_image_1313.png}
+\end{figure}
+\subsection*{组 16：image\_1205（组均 LPIPS 0.143）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_15_image_1205.png}
+\end{figure}
+\subsection*{组 17：image\_1726（组均 LPIPS 0.153）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_16_image_1726.png}
+\end{figure}
+\subsection*{组 18：image\_519（组均 LPIPS 0.159）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_17_image_519.png}
+\end{figure}
+\subsection*{组 19：image\_2156（组均 LPIPS 0.161）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_18_image_2156.png}
+\end{figure}
+\subsection*{组 20：image\_2022（组均 LPIPS 0.166）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_19_image_2022.png}
+\end{figure}
+\subsection*{组 21：image\_1915（组均 LPIPS 0.171）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_20_image_1915.png}
+\end{figure}
+\subsection*{组 22：image\_1995（组均 LPIPS 0.180）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_21_image_1995.png}
+\end{figure}
+\subsection*{组 23：image\_1162（组均 LPIPS 0.183）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_22_image_1162.png}
+\end{figure}
+\subsection*{组 24：image\_2172（组均 LPIPS 0.185）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_23_image_2172.png}
+\end{figure}
+\subsection*{组 25：image\_1406（组均 LPIPS 0.187）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_24_image_1406.png}
+\end{figure}
+\subsection*{组 26：image\_1413（组均 LPIPS 0.191）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_25_image_1413.png}
+\end{figure}
+\subsection*{组 27：image\_1840（组均 LPIPS 0.194）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_26_image_1840.png}
+\end{figure}
+\subsection*{组 28：image\_638（组均 LPIPS 0.197）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_27_image_638.png}
+\end{figure}
+\subsection*{组 29：image\_1673（组均 LPIPS 0.197）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_28_image_1673.png}
+\end{figure}
+\subsection*{组 30：image\_2100（组均 LPIPS 0.199）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_29_image_2100.png}
+\end{figure}
+\subsection*{组 31：image\_1133（组均 LPIPS 0.200）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_30_image_1133.png}
+\end{figure}
+\subsection*{组 32：image\_587（组均 LPIPS 0.201）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_31_image_587.png}
+\end{figure}
+\subsection*{组 33：image\_1383（组均 LPIPS 0.210）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_32_image_1383.png}
+\end{figure}
+\subsection*{组 34：image\_1390（组均 LPIPS 0.213）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_33_image_1390.png}
+\end{figure}
+\subsection*{组 35：image\_337（组均 LPIPS 0.235）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_34_image_337.png}
+\end{figure}
+\subsection*{组 36：image\_2136（组均 LPIPS 0.263）}
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth]{realism_ablation_report_zh_assets/group_35_image_2136.png}
+\end{figure}
+\end{document}

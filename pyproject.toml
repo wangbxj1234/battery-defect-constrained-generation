@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "battery-defect-constrained-generation"
+version = "0.1.0"
+description = "Battery industrial anomaly detection plus constrained local defect synthesis."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+ad = [
+    "anomalib>=2.0",
+    "lightning>=2.2",
+    "torch>=2.1",
+    "torchvision>=0.16",
+]
+generation = [
+    "diffusers>=0.30",
+    "transformers>=4.40",
+    "accelerate>=0.30",
+    "safetensors>=0.4",
+    # FLUX Fill (black-forest-labs/FLUX.1-Fill-dev) needs ~24GB+ VRAM; use --backend sdxl/sd2 as fallback.
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+markers = [
+    "deprecated: archived Infinity path tests kept for negative baseline reference",
+]

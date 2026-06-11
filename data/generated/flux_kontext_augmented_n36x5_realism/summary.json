@@ -1,0 +1,13 @@
+{
+  "num_variants": 180,
+  "num_source_images": 36,
+  "variants_per_source": 5.0,
+  "mean_accepted_iou": 0.467959,
+  "by_class": {
+    "Surface_Crack": 74,
+    "unclassified": 81,
+    "Pinhole": 24,
+    "Delamination": 1
+  },
+  "manifest": "manifest.json"
+}

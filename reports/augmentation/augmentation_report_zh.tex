@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{margin=2.0cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=teal, urlcolor=teal}
+\usepackage{tcolorbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtcolorbox{keybox}[1]{colback=teal!6,colframe=teal!55,title=#1,fonttitle=\bfseries}
+\newtcolorbox{plainbox}{colback=black!4,colframe=black!25}
+\title{\textbf{缺陷位置增强智能体（Defect-Placement Augmentation Agent）\\技术报告与样例图集}}
+\author{Battery Defect Constrained Generation}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{plainbox}
+\textbf{一句话总览：}旧版 Prompt Agent 只能在\textbf{真实缺陷原位置}复现已有缺陷，不增加新数据。新版\textbf{缺陷位置增强智能体}把每张干净涂层图变成多张\textbf{带标注的缺陷变体}——从真实模板库抽取缺陷，\textbf{搬迁到新位置/新形状}，再经已验证的三尺闭环重绘融合；本次运行产出 \textbf{180} 张变体（\textbf{36} 张干净源图 $\times$ \textbf{5}）。
+\end{plainbox}
+\section{概念变化：从「复现」到「真增强」}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{旧流程（Prompt Agent）}：输入 = 正常图 + 真实参考缺陷 + 该缺陷的 GT mask。输出 = 在同一位置「画回」类似缺陷。指标可从 IoU 0.24 提升到 0.55--0.59，但\textbf{不扩充数据集}。
+\item \textbf{新流程（Augmentation Agent）}：输入 = \textbf{干净图}。从模板库采样真实 \code{(defect, mask, type)}，\textbf{随机搬迁}（平移 + 翻转/旋转），合成参考图与放置 mask，再调用\textbf{未改动的} \code{PromptOptimizationAgent} 做天花板校准重绘。
+输出 = 新位置上的逼真缺陷 + 紧致像素 mask + bbox + YOLO 标签 + 溯源 manifest。
+\end{itemize}
+\begin{keybox}{关键设计：搬迁模板（Approach A）}
+新位置没有真实缺陷可锚定。我们把真实缺陷裁剪\textbf{贴到}新位置作为 \code{placed\_reference}，用它计算 IoU ceiling 与 \code{target\_iou = 0.7$\times$ceiling}，三尺评估（diff-IoU / \code{inside\_mae} / outside SSIM）与对比式负向 CFG 全部复用。生成器随后把「贴图」重绘为与背景自然融合的缺陷。
+\end{keybox}
+\section{端到端工作流程（逐步详解）}
+\subsection{阶段 0：模板库索引（\code{template\_library.py}）}
+从 CoatingVision MVTec 布局索引真实 \code{(defect\_image, GT\_mask, type)} 三元组。
+过滤条件：mask 面积占比 \code{[0.002, 0.08]}；\textbf{新增} bbox 占比上限 \code{max\_bbox\_fraction=0.5}——剔除细长全幅裂纹（1904 $\rightarrow$ 84 个可搬迁模板），避免位置增强「饿死」。
+\subsection{阶段 1：放置采样（\code{placement.py}）}
+\code{MaskPlacementSampler} 对模板做 flip/rot90，在画布内均匀采样使 mask 完全落入边界的位置。
+输出：\code{placed\_mask}（标签种子）、\code{placed\_reference}（干净图 + 真实缺陷 Poisson 融合，供 ceiling/IP-adapter）、以及变换记录（旋转/翻转/平移）。
+\subsection{阶段 2：三尺闭环重绘（复用 \code{PromptOptimizationAgent}）}
+对每个变体槽位：\code{normal=clean}，\code{reference=placed\_reference}，\code{base\_mask=placed\_mask}。
+智能体自动：测 ceiling $\rightarrow$ 自适应 prompt/CFG $\rightarrow$ FLUX Kontext inpaint $\rightarrow$ 评估 $\rightarrow$ 诊断纠错 $\rightarrow$ best-of-N。
+\subsection{阶段 3：真实感门控（\code{realism\_gate.py}）}
+三尺通过后额外检查：\textbf{可检测性}（内外对比 + 峰值）与\textbf{接缝连续性}（无明显贴图边缘）。
+失败则换种子/模板重试，直至槽位预算耗尽。
+\subsection{阶段 4：空间多样性控制}
+同一干净图已接受的变体之间：中心距 $\geq$ 24\,px 且 mask-IoU $\leq$ 0.30，保证 5 个变体位置/形状分散。
+\subsection{阶段 5：数据集写出（\code{dataset\_writer.py}）}
+最终 mask = \code{|generated $-$ clean|} 分位数阈值 $\cap$ 膨胀后的 \code{placed\_mask}；导出 bbox、YOLO txt、MVTec 兼容目录与 \code{manifest.json}（含模板来源、变换、轨迹指标）。
+\subsection{阶段 6：并行推理（\code{run\_augmentation\_parallel.py}）}
+3 worker 分片，各持一条 FLUX Kontext 管线；GPU 显存维持 104--109\,GB（$>$100\,GB 下限），跑完自动合并 manifest。
+\section{本次运行结果}
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+指标 & 数值 \\
+\midrule
+变体总数 & 180 \\
+干净源图数 & 36 \\
+每图变体数 & 5 \\
+平均采纳 IoU & 0.467 \\
+中位采纳 IoU & 0.491 \\
+平均 \code{inside\_mae} & 26.8 \\
+中位 \code{inside\_mae} & 19.9 \\
+平均 outside SSIM & 0.9971 \\
+平均每图尝试次数 & 2.5 \\
+每源图中位中心距 & 189\,px \\
+每源图最大中心距 & 313\,px \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{类别分布：}
+\begin{itemize}[leftmargin=1.4em]\item \textbf{unclassified}: 76 张\item \textbf{Surface\_Crack}: 71 张\item \textbf{Pinhole}: 32 张\item \textbf{Delamination}: 1 张\end{itemize}
+\textbf{完整性：}0 张空白图、0 个空 mask、0 个缺失 bbox、0 条坏标签；3 worker 均以 code 0 退出。
+\section{如何阅读后续样例页}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{组览图（montage）}：上行 = 干净源图 + 5 张增强变体；下行 = 对应 mask（红）+ bbox（绿框）。
+\item \textbf{逐对对照}：每变体一行四格——干净源图、生成图、mask 叠加、标签叠加（mask+bbox）。
+\item \textbf{指标行}：采纳 IoU、\code{inside\_mae}、outside SSIM、智能体尝试次数。
+\end{itemize}
+\newpage
+\section{多组样例图集}
+\subsection*{样例 1：image\_1095（中位中心距 213\,px）}
+\begin{center}
+\includegraphics[width=\textwidth]{augmentation_report_zh_assets/example_00_image_1095_montage.png}
+\end{center}
+\vspace{6pt}
+\begin{center}\small
+\begin{tabular}{cccc}
+\textbf{干净源图} & \textbf{生成变体} & \textbf{Mask 叠加} & \textbf{标签（mask+bbox）} \\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+\paragraph*{变体 0 · Surface\_Crack · 中心 (220, 282)}
+IoU=0.317, \code{inside\_mae}=2.4, SSIM=0.9977, 尝试 3 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v0_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v0_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v0_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v0_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 1 · unclassified · 中心 (470, 130)}
+IoU=0.472, \code{inside\_mae}=22.8, SSIM=0.9974, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v1_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v1_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v1_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v1_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 2 · unclassified · 中心 (410, 428)}
+IoU=0.490, \code{inside\_mae}=7.1, SSIM=0.9977, 尝试 2 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v2_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v2_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v2_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v2_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 3 · Surface\_Crack · 中心 (362, 224)}
+IoU=0.214, \code{inside\_mae}=6.6, SSIM=0.9655, 尝试 5 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v3_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v3_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v3_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v3_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 4 · Surface\_Crack · 中心 (320, 90)}
+IoU=0.693, \code{inside\_mae}=51.1, SSIM=0.9954, 尝试 4 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v4_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v4_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v4_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_00_image_1095_v4_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+\subsection*{样例 2：image\_2073（中位中心距 313\,px）}
+\begin{center}
+\includegraphics[width=\textwidth]{augmentation_report_zh_assets/example_01_image_2073_montage.png}
+\end{center}
+\vspace{6pt}
+\begin{center}\small
+\begin{tabular}{cccc}
+\textbf{干净源图} & \textbf{生成变体} & \textbf{Mask 叠加} & \textbf{标签（mask+bbox）} \\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+\paragraph*{变体 0 · Pinhole · 中心 (36, 138)}
+IoU=0.739, \code{inside\_mae}=62.4, SSIM=0.9978, 尝试 4 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v0_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v0_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v0_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v0_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 1 · Surface\_Crack · 中心 (306, 312)}
+IoU=0.663, \code{inside\_mae}=59.4, SSIM=0.9971, 尝试 3 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v1_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v1_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v1_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v1_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 2 · unclassified · 中心 (66, 380)}
+IoU=0.578, \code{inside\_mae}=35.1, SSIM=0.9978, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v2_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v2_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v2_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v2_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 3 · unclassified · 中心 (616, 136)}
+IoU=0.597, \code{inside\_mae}=39.6, SSIM=0.9977, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v3_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v3_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v3_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v3_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 4 · unclassified · 中心 (337, 260)}
+IoU=0.626, \code{inside\_mae}=44.1, SSIM=0.9976, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v4_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v4_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v4_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_01_image_2073_v4_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+\subsection*{样例 3：image\_1673（中位中心距 312\,px）}
+\begin{center}
+\includegraphics[width=\textwidth]{augmentation_report_zh_assets/example_02_image_1673_montage.png}
+\end{center}
+\vspace{6pt}
+\begin{center}\small
+\begin{tabular}{cccc}
+\textbf{干净源图} & \textbf{生成变体} & \textbf{Mask 叠加} & \textbf{标签（mask+bbox）} \\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+\paragraph*{变体 0 · unclassified · 中心 (307, 420)}
+IoU=0.574, \code{inside\_mae}=15.9, SSIM=0.9969, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v0_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v0_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v0_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v0_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 1 · unclassified · 中心 (206, 99)}
+IoU=0.707, \code{inside\_mae}=22.6, SSIM=0.9971, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v1_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v1_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v1_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v1_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 2 · unclassified · 中心 (552, 150)}
+IoU=0.566, \code{inside\_mae}=38.7, SSIM=0.9966, 尝试 2 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v2_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v2_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v2_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v2_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 3 · Pinhole · 中心 (494, 78)}
+IoU=0.716, \code{inside\_mae}=12.2, SSIM=0.9970, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v3_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v3_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v3_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v3_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 4 · unclassified · 中心 (501, 256)}
+IoU=0.516, \code{inside\_mae}=28.5, SSIM=0.9966, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v4_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v4_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v4_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_02_image_1673_v4_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+\subsection*{样例 4：image\_2136（中位中心距 300\,px）}
+\begin{center}
+\includegraphics[width=\textwidth]{augmentation_report_zh_assets/example_03_image_2136_montage.png}
+\end{center}
+\vspace{6pt}
+\begin{center}\small
+\begin{tabular}{cccc}
+\textbf{干净源图} & \textbf{生成变体} & \textbf{Mask 叠加} & \textbf{标签（mask+bbox）} \\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+\paragraph*{变体 0 · unclassified · 中心 (336, 345)}
+IoU=0.220, \code{inside\_mae}=34.4, SSIM=0.9981, 尝试 5 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v0_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v0_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v0_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v0_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 1 · unclassified · 中心 (82, 170)}
+IoU=0.242, \code{inside\_mae}=11.8, SSIM=0.9983, 尝试 5 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v1_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v1_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v1_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v1_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 2 · Pinhole · 中心 (490, 284)}
+IoU=0.404, \code{inside\_mae}=65.2, SSIM=0.9978, 尝试 5 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v2_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v2_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v2_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v2_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 3 · Pinhole · 中心 (470, 86)}
+IoU=0.181, \code{inside\_mae}=72.4, SSIM=0.9980, 尝试 5 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v3_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v3_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v3_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v3_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 4 · unclassified · 中心 (410, 428)}
+IoU=0.225, \code{inside\_mae}=20.4, SSIM=0.9983, 尝试 5 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v4_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v4_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v4_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_03_image_2136_v4_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+\subsection*{样例 5：image\_1383（中位中心距 288\,px）}
+\begin{center}
+\includegraphics[width=\textwidth]{augmentation_report_zh_assets/example_04_image_1383_montage.png}
+\end{center}
+\vspace{6pt}
+\begin{center}\small
+\begin{tabular}{cccc}
+\textbf{干净源图} & \textbf{生成变体} & \textbf{Mask 叠加} & \textbf{标签（mask+bbox）} \\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+\paragraph*{变体 0 · unclassified · 中心 (450, 328)}
+IoU=0.674, \code{inside\_mae}=74.6, SSIM=0.9974, 尝试 3 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v0_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v0_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v0_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v0_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 1 · Surface\_Crack · 中心 (320, 296)}
+IoU=0.713, \code{inside\_mae}=35.6, SSIM=0.9939, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v1_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v1_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v1_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v1_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 2 · unclassified · 中心 (49, 436)}
+IoU=0.476, \code{inside\_mae}=9.0, SSIM=0.9974, 尝试 1 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v2_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v2_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v2_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v2_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 3 · unclassified · 中心 (591, 176)}
+IoU=0.699, \code{inside\_mae}=15.4, SSIM=0.9974, 尝试 2 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v3_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v3_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v3_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v3_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 4 · Delamination · 中心 (318, 236)}
+IoU=0.661, \code{inside\_mae}=55.8, SSIM=0.9962, 尝试 2 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v4_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v4_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v4_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_04_image_1383_v4_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+\subsection*{样例 6：image\_519（中位中心距 286\,px）}
+\begin{center}
+\includegraphics[width=\textwidth]{augmentation_report_zh_assets/example_05_image_519_montage.png}
+\end{center}
+\vspace{6pt}
+\begin{center}\small
+\begin{tabular}{cccc}
+\textbf{干净源图} & \textbf{生成变体} & \textbf{Mask 叠加} & \textbf{标签（mask+bbox）} \\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+\paragraph*{变体 0 · Surface\_Crack · 中心 (272, 361)}
+IoU=0.300, \code{inside\_mae}=3.4, SSIM=0.9968, 尝试 3 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v0_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v0_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v0_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v0_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 1 · Pinhole · 中心 (26, 136)}
+IoU=0.516, \code{inside\_mae}=71.0, SSIM=0.9971, 尝试 4 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v1_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v1_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v1_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v1_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 2 · unclassified · 中心 (94, 240)}
+IoU=0.367, \code{inside\_mae}=3.8, SSIM=0.9968, 尝试 2 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v2_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v2_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v2_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v2_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 3 · unclassified · 中心 (254, 207)}
+IoU=0.609, \code{inside\_mae}=62.0, SSIM=0.9971, 尝试 2 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v3_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v3_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v3_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v3_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\paragraph*{变体 4 · unclassified · 中心 (590, 94)}
+IoU=0.454, \code{inside\_mae}=54.2, SSIM=0.9968, 尝试 3 次
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v4_clean.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v4_generated.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v4_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{augmentation_report_zh_assets/example_05_image_519_v4_label.png} \\
+干净 & 生成 & Mask & 标签 \\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+\section{产出路径与扩展}
+\begin{itemize}[leftmargin=1.4em]
+\item 数据集：\code{data/generated/flux\_kontext\_augmented\_n36x5/}
+\item 设计规格：\code{docs/superpowers/specs/2026-06-09-defect-placement-augmentation-agent-design.md}
+\item 扩展：提高 \code{--variants-per-image}（如 10$\times$/20$\times$）或扩大干净图集合；参数化无需改代码。
+\end{itemize}
+\section*{附：与旧 Prompt Agent 的分工}
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Prompt Agent] 验证生成器能力、校准三尺闭环；在同一 GT 位置复现参考缺陷。
+\item[Augmentation Agent] 消费已验证闭环，做\textbf{位置/形状增强}，输出可训练标注数据。
+\item[Ceiling 校准] 搬迁后 \code{placed\_reference} 仍提供每 job 自适应目标，避免「画太淡」回归。
+\item[模板过滤] \code{max\_bbox\_fraction} 保证裂纹模板可搬迁，多样性控制保证 5 槽位不重叠。
+\end{description}
+\end{document}

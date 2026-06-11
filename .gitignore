@@ -1,0 +1,32 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+data/raw/
+data/processed/
+data/secrets/hf_token
+reports/dinov2_train_features.npz
+outputs/
+lightning_logs/
+results/
+
+# Generated runs (default ignore)
+data/generated/*
+!data/generated/flux_kontext_augmented_n36x5_realism/
+!data/generated/flux_kontext_augmented_n36x5_realism/**
+data/generated/flux_kontext_augmented_n36x5_realism/**/worker_*.log
+data/generated/flux_kontext_augmented_n36x5_realism/orchestrator.log
+
+# Top-level report logs/json only
+reports/*.json
+reports/*.log
+
+# LaTeX intermediates under reports/
+reports/**/*.aux
+reports/**/*.log
+reports/**/*.nav
+reports/**/*.out
+reports/**/*.snm
+reports/**/*.toc
+reports/augmentation/smoke*.log
+reports/augmentation/full.log

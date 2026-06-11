@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{margin=1.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\setlength{\parindent}{0pt}
+\title{\textbf{Approach A · image\_2085 固定 Seed + 固定 Prompt · 仅变 Mask 位置/旋转}}
+\date{\today}
+\begin{document}
+\maketitle
+
+\textbf{实验设定：}
+\begin{itemize}
+  \item 模板：\texttt{image\_2085.jpg}（Surface\_Crack）
+  \item 干净背景：\texttt{image\_1475.jpg}（与 catalog 最佳变体相同）
+  \item Prompt：与 \texttt{image\_1475\_aug2.png} 采纳 prompt 完全一致
+  \item FLUX seed：固定 \textbf{8071}（上次多 seed 实验中唯一稳定低 LPIPS 的 seed）
+  \item \textbf{唯一变量：}缺陷 mask 的平移位置 + rot90/flip 变换
+\end{itemize}
+
+\section*{1. 与上次实验的区别}
+\begin{tabular}{lcc}
+\toprule
+实验 & 固定 & 变化 \\
+\midrule
+多 seed 复现 & prompt、位置、模板、背景 & seed \\
+本次 placement sweep & prompt、seed、模板、背景 & mask 位置/旋转 \\
+\bottomrule
+\end{tabular}
+
+\section*{2. 固定 Seed=8071，换 8 个 placement + 原始位置对照}
+\begin{center}
+\includegraphics[width=\textwidth]{realism_report_zh_assets/replay_2085_fixed_seed_placements.png}
+\end{center}
+
+\section*{3. 各 placement LPIPS（seed 固定 8071）}
+\begin{tabular}{lcc}
+\toprule
+Placement & 位置/变换 & LPIPS \\
+\midrule
+original（catalog 采纳位） & $(129,139)$ r3 HV & 0.022 \\
+pseed\_101 & $(112,45)$ r1 HV & 0.010 \\
+pseed\_202 & $(219,39)$ r0 & 0.171 \\
+pseed\_303 & $(130,159)$ r1 V & 0.098 \\
+pseed\_404 & $(142,259)$ r3 V & 0.009 \\
+pseed\_505 & $(220,247)$ r3 H & 0.012 \\
+pseed\_606 & $(361,107)$ r2 H & 0.069 \\
+pseed\_707 & $(185,244)$ r1 HV & 0.010 \\
+pseed\_808 & $(111,106)$ r3 & 0.025 \\
+\bottomrule
+\end{tabular}
+
+\section*{4. 结论}
+\begin{itemize}
+  \item \textbf{8/9} 个 placement 的 LPIPS $\leq 0.1$，\textbf{7/9} $\leq 0.025$；仅 pseed\_202（竖向拉长、靠上）达 0.171。
+  \item 与「同位置换 8 个 seed」对比：seed 极敏感（仅 8071 好），但 \textbf{8071 + 固定 prompt 对多数 mask 位置/旋转仍稳定}。
+  \item 说明：realism 的主要瓶颈是\textbf{扩散 seed}，不是 mask 平移/rot90；位置多样性在好 seed 下可行，极端朝向/局部纹理偶发会拉高 LPIPS。
+\end{itemize}
+
+\end{document}

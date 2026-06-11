@@ -1,0 +1,34 @@
+{
+  "run": "flux_kontext_typed_seed5252_n20",
+  "prompt_profile": "typed",
+  "prompt_version": "short",
+  "seed": 5252,
+  "num_samples": 20,
+  "clip_truncation_in_log": false,
+  "prompt_word_count_min": 33,
+  "prompt_word_count_max": 40,
+  "artifacts": {
+    "manifest": "data/generated/flux_kontext_typed_seed5252_n20/manifest.json",
+    "eval": "reports/flux_kontext_reference_inpaint/eval_typed_n20/metrics.json",
+    "pdf": "reports/flux_kontext_reference_inpaint/typed_n20_gallery_zh.pdf",
+    "log": "reports/flux_kontext_reference_inpaint/generation_typed_n20.log"
+  },
+  "typed_metrics": {
+    "mean_inside_mae": 2.135,
+    "mean_mask_iou": 0.288,
+    "inside_mae_ge_5": 2,
+    "inside_mae_lt_2": 15,
+    "mean_outside_ssim": 0.9964
+  },
+  "strong_edit_baseline_same_seed": {
+    "mean_inside_mae": 2.843,
+    "mean_mask_iou": 0.334,
+    "inside_mae_ge_5": 5,
+    "inside_mae_lt_2": 14
+  },
+  "reference_defect_type_counts": {
+    "Surface_Crack": 17,
+    "Surface_Crack+Pinhole": 3
+  },
+  "note": "This seed drew mostly Surface_Crack references; Delamination/Pinhole-only prompts were not exercised."
+}

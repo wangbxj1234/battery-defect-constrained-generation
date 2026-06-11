@@ -1,0 +1,430 @@
+{
+  "num_samples": 20,
+  "mean_outside_mae": 0.002491,
+  "mean_outside_ssim": 0.996001,
+  "mean_inside_mean_score": 0.17111,
+  "mean_inside_peak_score": 0.754942,
+  "mean_mask_iou": 0.283613,
+  "by_defect_type": {
+    "kontext_reference_inpaint": {
+      "count": 20.0,
+      "mean_outside_mae": 0.002491,
+      "mean_outside_ssim": 0.996001,
+      "mean_inside_mean_score": 0.17111,
+      "mean_inside_peak_score": 0.754942,
+      "mean_mask_iou": 0.283613
+    }
+  },
+  "by_backend": {
+    "flux-kontext-inpaint": {
+      "count": 20.0,
+      "mean_outside_mae": 0.002491,
+      "mean_outside_ssim": 0.996001,
+      "mean_inside_mean_score": 0.17111,
+      "mean_inside_peak_score": 0.754942,
+      "mean_mask_iou": 0.283613
+    }
+  },
+  "samples": [
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1394.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_000_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_000_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.001928,
+        "outside_ssim": 0.997086
+      },
+      "detectability": {
+        "inside_mean_score": 0.205429,
+        "inside_peak_score": 0.659207,
+        "inside_area_fraction": 0.063444
+      },
+      "alignment": {
+        "iou": 0.177484,
+        "pseudo_area_fraction": 0.043802
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1995.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_001_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_001_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.00308,
+        "outside_ssim": 0.991827
+      },
+      "detectability": {
+        "inside_mean_score": 0.029452,
+        "inside_peak_score": 0.998224,
+        "inside_area_fraction": 0.059229
+      },
+      "alignment": {
+        "iou": 0.103563,
+        "pseudo_area_fraction": 0.008828
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_2022.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_002_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_002_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.001618,
+        "outside_ssim": 0.998506
+      },
+      "detectability": {
+        "inside_mean_score": 0.143457,
+        "inside_peak_score": 0.416172,
+        "inside_area_fraction": 0.02401
+      },
+      "alignment": {
+        "iou": 0.240696,
+        "pseudo_area_fraction": 0.014079
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1406.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_003_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_003_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002186,
+        "outside_ssim": 0.997172
+      },
+      "detectability": {
+        "inside_mean_score": 0.269542,
+        "inside_peak_score": 0.564137,
+        "inside_area_fraction": 0.026742
+      },
+      "alignment": {
+        "iou": 0.115557,
+        "pseudo_area_fraction": 0.02998
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_2136.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_004_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_004_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002946,
+        "outside_ssim": 0.997723
+      },
+      "detectability": {
+        "inside_mean_score": 0.183658,
+        "inside_peak_score": 1.0,
+        "inside_area_fraction": 0.11752
+      },
+      "alignment": {
+        "iou": 0.518825,
+        "pseudo_area_fraction": 0.06291
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_57.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_005_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_005_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.003671,
+        "outside_ssim": 0.997051
+      },
+      "detectability": {
+        "inside_mean_score": 0.241252,
+        "inside_peak_score": 0.772007,
+        "inside_area_fraction": 0.073499
+      },
+      "alignment": {
+        "iou": 0.157893,
+        "pseudo_area_fraction": 0.034902
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_587.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_006_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_006_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.001965,
+        "outside_ssim": 0.996793
+      },
+      "detectability": {
+        "inside_mean_score": 0.227736,
+        "inside_peak_score": 0.736074,
+        "inside_area_fraction": 0.043206
+      },
+      "alignment": {
+        "iou": 0.235675,
+        "pseudo_area_fraction": 0.04819
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1915.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_007_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_007_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002124,
+        "outside_ssim": 0.995482
+      },
+      "detectability": {
+        "inside_mean_score": 0.021924,
+        "inside_peak_score": 1.0,
+        "inside_area_fraction": 0.056937
+      },
+      "alignment": {
+        "iou": 0.307695,
+        "pseudo_area_fraction": 0.075944
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_2156.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_008_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_008_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.001549,
+        "outside_ssim": 0.99769
+      },
+      "detectability": {
+        "inside_mean_score": 0.121727,
+        "inside_peak_score": 0.403325,
+        "inside_area_fraction": 0.044622
+      },
+      "alignment": {
+        "iou": 0.298057,
+        "pseudo_area_fraction": 0.026048
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_447.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_009_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_009_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002554,
+        "outside_ssim": 0.996394
+      },
+      "detectability": {
+        "inside_mean_score": 0.206313,
+        "inside_peak_score": 0.571896,
+        "inside_area_fraction": 0.060859
+      },
+      "alignment": {
+        "iou": 0.133181,
+        "pseudo_area_fraction": 0.010156
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1133.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_010_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_010_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.001878,
+        "outside_ssim": 0.996641
+      },
+      "detectability": {
+        "inside_mean_score": 0.17708,
+        "inside_peak_score": 0.543972,
+        "inside_area_fraction": 0.048564
+      },
+      "alignment": {
+        "iou": 0.213455,
+        "pseudo_area_fraction": 0.044202
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_2123.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_011_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_011_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.001477,
+        "outside_ssim": 0.985636
+      },
+      "detectability": {
+        "inside_mean_score": 0.076234,
+        "inside_peak_score": 1.0,
+        "inside_area_fraction": 0.063685
+      },
+      "alignment": {
+        "iou": 0.670108,
+        "pseudo_area_fraction": 0.057441
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_638.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_012_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_012_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002523,
+        "outside_ssim": 0.996534
+      },
+      "detectability": {
+        "inside_mean_score": 0.232261,
+        "inside_peak_score": 0.571683,
+        "inside_area_fraction": 0.070179
+      },
+      "alignment": {
+        "iou": 0.079703,
+        "pseudo_area_fraction": 0.007035
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1390.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_013_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_013_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.001993,
+        "outside_ssim": 0.996845
+      },
+      "detectability": {
+        "inside_mean_score": 0.215635,
+        "inside_peak_score": 0.87357,
+        "inside_area_fraction": 0.056501
+      },
+      "alignment": {
+        "iou": 0.189587,
+        "pseudo_area_fraction": 0.049629
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1741.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_014_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_014_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.003575,
+        "outside_ssim": 0.995944
+      },
+      "detectability": {
+        "inside_mean_score": 0.211645,
+        "inside_peak_score": 1.0,
+        "inside_area_fraction": 0.074935
+      },
+      "alignment": {
+        "iou": 0.754793,
+        "pseudo_area_fraction": 0.071943
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_519.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_015_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_015_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002271,
+        "outside_ssim": 0.996664
+      },
+      "detectability": {
+        "inside_mean_score": 0.161789,
+        "inside_peak_score": 0.376527,
+        "inside_area_fraction": 0.012539
+      },
+      "alignment": {
+        "iou": 0.04193,
+        "pseudo_area_fraction": 0.074984
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_2073.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_016_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_016_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002178,
+        "outside_ssim": 0.997881
+      },
+      "detectability": {
+        "inside_mean_score": 0.230419,
+        "inside_peak_score": 0.807754,
+        "inside_area_fraction": 0.061989
+      },
+      "alignment": {
+        "iou": 0.063822,
+        "pseudo_area_fraction": 0.005618
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1726.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_017_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_017_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002925,
+        "outside_ssim": 0.996155
+      },
+      "detectability": {
+        "inside_mean_score": 0.185247,
+        "inside_peak_score": 0.804302,
+        "inside_area_fraction": 0.066484
+      },
+      "alignment": {
+        "iou": 0.211686,
+        "pseudo_area_fraction": 0.019115
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1313.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_018_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_018_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.004768,
+        "outside_ssim": 0.995033
+      },
+      "detectability": {
+        "inside_mean_score": 0.145946,
+        "inside_peak_score": 1.0,
+        "inside_area_fraction": 0.14348
+      },
+      "alignment": {
+        "iou": 0.501034,
+        "pseudo_area_fraction": 0.073984
+      }
+    },
+    {
+      "source_image": "data/processed/coatingvision_mvtec/train/good/image_1582.jpg",
+      "mask": "data/generated/flux_kontext_strong_edit_seed5252_n20/target_masks/sample_019_target_mask.png",
+      "synthetic_image": "data/generated/flux_kontext_strong_edit_seed5252_n20/generated/sample_019_generated.png",
+      "defect_type": "kontext_reference_inpaint",
+      "backend": "flux-kontext-inpaint",
+      "structure": {
+        "outside_mae": 0.002608,
+        "outside_ssim": 0.996957
+      },
+      "detectability": {
+        "inside_mean_score": 0.135464,
+        "inside_peak_score": 1.0,
+        "inside_area_fraction": 0.07417
+      },
+      "alignment": {
+        "iou": 0.657513,
+        "pseudo_area_fraction": 0.060417
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1.6cm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\title{FLUX Kontext 参考缺陷迁移实验}
+\author{Normal + Reference Defect + Mask $\rightarrow$ 生成缺陷}
+\date{\today}
+\begin{document}
+\maketitle
+\section*{实验范式}
+使用 \texttt{FluxKontextInpaintPipeline}（\texttt{FLUX.1-Kontext-dev}），输入为：\textbf{Normal 目标图}、\textbf{真实缺陷参考图}（\texttt{image\_reference}）、\textbf{编辑 mask} 与文本 prompt。
+不再使用左右拼图 side-by-side 伪参考方案。
+\section*{汇总指标（6 样本）}
+Outside SSIM = 0.9956，Mask IoU = 0.3806，Inside peak score = 0.8818。
+\section*{如何阅读每页}
+\begin{itemize}
+\item \textbf{Normal}：待编辑的正常涂层图
+\item \textbf{Mask}：白色区域为 Kontext 允许修改的位置（由参考缺陷 GT mask 对齐并轻微膨胀）
+\item \textbf{Reference}：真实缺陷参考图，作为视觉条件
+\item \textbf{Generated}：Kontext 在 Normal 上生成的缺陷结果
+\item \textbf{核心问题}：Generated 的 mask 内纹理/形态是否接近 Reference？
+\end{itemize}
+\newpage
+\subsection*{Sample 000 · seed=5252 · normal=image\_1394 · ref=image\_227}
+outside\_mae=0.439, inside\_mae=6.076, mask\_iou=0.657
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{assets/sample_000_normal.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_000_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_000_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_000_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 001 · seed=5253 · normal=image\_2136 · ref=image\_832}
+outside\_mae=0.670, inside\_mae=3.212, mask\_iou=0.416
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{assets/sample_001_normal.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_001_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_001_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_001_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 002 · seed=5254 · normal=image\_1741 · ref=image\_1437}
+outside\_mae=0.775, inside\_mae=1.069, mask\_iou=0.083
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{assets/sample_002_normal.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_002_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_002_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_002_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 003 · seed=5255 · normal=image\_1162 · ref=image\_420}
+outside\_mae=0.406, inside\_mae=14.026, mask\_iou=0.730
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{assets/sample_003_normal.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_003_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_003_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_003_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 004 · seed=5256 · normal=image\_2073 · ref=image\_1514}
+outside\_mae=0.347, inside\_mae=1.263, mask\_iou=0.254
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{assets/sample_004_normal.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_004_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_004_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_004_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 005 · seed=5257 · normal=image\_504 · ref=image\_30}
+outside\_mae=0.469, inside\_mae=5.733, mask\_iou=0.500
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{assets/sample_005_normal.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_005_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_005_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{assets/sample_005_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\end{document}

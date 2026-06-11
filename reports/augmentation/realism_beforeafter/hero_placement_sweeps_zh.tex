@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{margin=1.2cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\setlength{\parindent}{0pt}
+\title{\textbf{Hero 三组 · 固定 Prompt+Seed · 仅变 Mask 位置/旋转}}
+\date{\today}
+\begin{document}
+\maketitle
+
+\textbf{实验设定：}对 hero 选用的三个模板组（Surface Crack / Pinhole / Unclassified），
+各取 catalog 中 LPIPS 最低的变体，锁定其 prompt 与采纳 seed，在同一干净背景上仅改变缺陷 mask 的位置与 rot90/flip（8 个新 placement + 原始位置对照）。
+
+
+\section*{1. Surface Crack (模板 image_579.jpg)}
+\textbf{最佳变体：}\texttt{image\_1205\_aug3.png}（catalog LPIPS 0.0159）\\
+\textbf{固定：}背景 \texttt{image\_1205.jpg}，seed 7262，prompt 不变；\textbf{变量：}mask 位置/旋转。
+
+\small\texttt{Copy Surface\_Crack+Delamination defect from reference into the masked battery coating. Morphology: thin dark surface crack lines and hairline scratches; coating delamination strips and coating break bands. Make it clearly visible with strong local contrast. Mask-only edit. Photorealistic.}
+
+\vspace{4pt}
+\begin{center}
+\includegraphics[width=\textwidth]{realism_report_zh_assets/replay_image_579_image_1205_fixed_seed_placements.png}
+\end{center}
+
+\textbf{LPIPS $\leq 0.1$：} 4/9 \quad
+\textbf{LPIPS $\leq 0.2$：} 4/9
+
+\begin{tabular}{lcc}
+\toprule
+Placement & LPIPS & 判定 \\
+\midrule
+original & 0.0110 & 好 \\
+(1,100) r2 V & 0.0167 & 好 \\
+(1,66) r2 V & 0.2516 & 差 \\
+(1,142) r2 V & 0.2466 & 差 \\
+(0,22) r2 H & 0.4823 & 差 \\
+(0,312) r2 H & 0.0255 & 好 \\
+(1,218) r2 H & 0.2604 & 差 \\
+(1,257) r0  & 0.4493 & 差 \\
+(1,167) r0 V & 0.0400 & 好 \\
+\bottomrule
+\end{tabular}
+
+\section*{2. Pinhole (模板 image_1465.jpg)}
+\textbf{最佳变体：}\texttt{image\_1413\_aug1.png}（catalog LPIPS 0.0097）\\
+\textbf{固定：}背景 \texttt{image\_1413.jpg}，seed 7969，prompt 不变；\textbf{变量：}mask 位置/旋转。
+
+\small\texttt{Copy Pinhole+unclassified defect from reference into the masked battery coating. Morphology: small round pinholes and circular voids; irregular unclassified coating defect texture. Make it clearly visible with strong local contrast. Mask-only edit. Photorealistic.}
+
+\vspace{4pt}
+\begin{center}
+\includegraphics[width=\textwidth]{realism_report_zh_assets/replay_image_1465_image_1413_fixed_seed_placements.png}
+\end{center}
+
+\textbf{LPIPS $\leq 0.1$：} 4/9 \quad
+\textbf{LPIPS $\leq 0.2$：} 5/9
+
+\begin{tabular}{lcc}
+\toprule
+Placement & LPIPS & 判定 \\
+\midrule
+original & 0.0064 & 好 \\
+(136,43) r1 HV & 0.0307 & 好 \\
+(214,56) r0  & 0.4367 & 差 \\
+(158,153) r1 V & 0.1350 & 中 \\
+(172,250) r3 V & 0.4041 & 差 \\
+(267,239) r3 H & 0.0749 & 好 \\
+(353,154) r2 H & 0.0093 & 好 \\
+(225,236) r1 HV & 0.4454 & 差 \\
+(135,102) r3  & 0.4323 & 差 \\
+\bottomrule
+\end{tabular}
+
+\section*{3. Unclassified (模板 image_2168.jpg)}
+\textbf{最佳变体：}\texttt{image\_1095\_aug1.png}（catalog LPIPS 0.0071）\\
+\textbf{固定：}背景 \texttt{image\_1095.jpg}，seed 5454，prompt 不变；\textbf{变量：}mask 位置/旋转。
+
+\small\texttt{Copy unclassified defect from reference into the masked battery coating. Morphology: irregular unclassified coating defect texture. Make it clearly visible with strong local contrast. Mask-only edit. Photorealistic.}
+
+\vspace{4pt}
+\begin{center}
+\includegraphics[width=\textwidth]{realism_report_zh_assets/replay_image_2168_image_1095_fixed_seed_placements.png}
+\end{center}
+
+\textbf{LPIPS $\leq 0.1$：} 2/9 \quad
+\textbf{LPIPS $\leq 0.2$：} 2/9
+
+\begin{tabular}{lcc}
+\toprule
+Placement & LPIPS & 判定 \\
+\midrule
+original & 0.0056 & 好 \\
+(197,43) r1 HV & 0.3204 & 差 \\
+(215,99) r0  & 0.3362 & 差 \\
+(229,154) r1 V & 0.0078 & 好 \\
+(248,252) r3 V & 0.3182 & 差 \\
+(386,241) r3 H & 0.3293 & 差 \\
+(257,37) r0  & 0.3521 & 差 \\
+(325,238) r1 HV & 0.2999 & 差 \\
+(195,103) r3  & 0.2490 & 差 \\
+\bottomrule
+\end{tabular}
+
+
+\section*{总括}
+\begin{itemize}
+  \item Surface Crack（579）：9 个 placement 中 4 个 LPIPS $\leq 0.1$；宽模板横向平移时部分位置仍稳定。
+  \item Pinhole（1465）：5/9 $\leq 0.2$，4/9 $\leq 0.1$；小孔洞对局部纹理更敏感。
+  \item Unclassified（2168）：仅 2/9 $\leq 0.2$；该组 seed 5454 对位置变化最不稳定，需更谨慎选位或换 seed。
+  \item 与 image\_2085 对比：2085 在 seed 8071 下 8/9 $\leq 0.1$；三组 hero 模板的位置鲁棒性差异明显。
+\end{itemize}
+
+\end{document}

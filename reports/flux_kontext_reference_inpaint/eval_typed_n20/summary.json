@@ -1,0 +1,6 @@
+{
+  "manifest": "data/generated/flux_kontext_typed_seed5252_n20/manifest.json",
+  "metrics": "reports/flux_kontext_reference_inpaint/eval_typed_n20/metrics.json",
+  "gallery": "reports/flux_kontext_reference_inpaint/eval_typed_n20/gallery.html",
+  "num_samples": 20
+}

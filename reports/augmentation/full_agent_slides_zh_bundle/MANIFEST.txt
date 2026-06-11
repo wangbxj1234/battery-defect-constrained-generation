@@ -1,0 +1,15 @@
+full_agent_slides_zh bundle
+===========================
+
+Contents:
+  full_agent_slides_zh.tex   Beamer source (self-contained paths)
+  full_agent_slides_zh.pdf   Compiled PDF (10 pages)
+  assets/workflow1.jpg       Slide 5 — prompt agent workflow
+  assets/workflow2.jpg       Slide 3 — pipeline architecture
+  assets/ppt_Surface_Crack_image_2085_placement_grid.png   Slide 7
+  assets/ppt_Pinhole_image_1588_placement_grid.png         Slide 8
+  assets/ppt_unclassified_image_146_placement_grid.png     Slide 9
+
+Rebuild (requires xelatex + ctexbeamer):
+  cd full_agent_slides_zh_bundle
+  xelatex -interaction=nonstopmode full_agent_slides_zh.tex

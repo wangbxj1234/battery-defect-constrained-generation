@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{margin=1.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\setlength{\parindent}{0pt}
+\title{\textbf{Approach A · image\_2085 变体追溯与固定 Prompt 多 Seed 复现}}
+\date{\today}
+\begin{document}
+\maketitle
+
+\textbf{对应记录：}catalog 中 Approach A / Surface\_Crack / image\_2085.jpg 的最佳变体（生成图 \texttt{image\_1475\_aug2.png}，LPIPS $\approx$ 0.018）。
+
+\section*{1. 采纳 Prompt（strength\_level=1，默认档位）}
+\small
+\texttt{Copy Surface\_Crack defect from reference into the masked battery coating. Morphology: thin dark surface crack lines and hairline scratches. Make it clearly visible with strong local contrast. Mask-only edit. Photorealistic.}
+
+\section*{2. Agent 轨迹（同一 prompt，不同 seed）}
+\begin{tabular}{lccc}
+\toprule
+Attempt & Seed & LPIPS & 说明 \\
+\midrule
+0 & 7071 & 0.105 & 首次 ok，但 LPIPS 偏高 \\
+1 & 8071 & 0.018 & realism 选优采纳 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\textbf{结论：}变体 1 并不是换了 prompt，而是 LPIPS 选优在\textbf{同一 prompt}下换了 seed（7071$\rightarrow$8071）。
+
+\section*{3. 固定 Prompt 换 8 个 seed 复现（同位置、同模板）}
+\begin{center}
+\includegraphics[width=\textwidth]{realism_report_zh_assets/replay_2085_fixed_prompt_seeds.png}
+\end{center}
+
+\begin{tabular}{lcc}
+\toprule
+Seed & 复现 LPIPS & 判定 \\
+\midrule
+7071 & 0.112 & 差 \\
+8071 & 0.022 & 好（与原始 0.018 接近） \\
+9071 & 0.228 & 差 \\
+10071 & 0.163 & 差 \\
+11071 & 0.199 & 差 \\
+12071 & 0.158 & 差 \\
+13071 & 0.201 & 差 \\
+14071 & 0.082 & 中等 \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\textbf{判断：}该 prompt 对 Surface\_Crack 并非稳定最优——\textbf{seed 极敏感}，仅 8071 附近能稳定低 LPIPS；其余 seed 常 $>0.15$。后续 v2/v3 变差主因是\textbf{换了干净背景}且部分 attempt 升到 strength\_level=2（prompt 加了 sharp boundary 子句）。
+
+\end{document}

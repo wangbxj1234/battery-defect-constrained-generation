@@ -1,0 +1,13 @@
+{
+  "num_variants": 60,
+  "num_source_images": 12,
+  "variants_per_source": 5.0,
+  "mean_accepted_iou": 0.402162,
+  "mean_attempts": 3.833333,
+  "by_class": {
+    "Surface_Crack": 25,
+    "unclassified": 26,
+    "Pinhole": 9
+  },
+  "manifest": "data/generated/flux_kontext_augmented_n36x5_realism/p0/manifest.json"
+}

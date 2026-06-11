@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=teal, urlcolor=teal}
+\usepackage{tcolorbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newtcolorbox{keybox}[1]{colback=teal!6,colframe=teal!55,title=#1,fonttitle=\bfseries}
+\newtcolorbox{plainbox}{colback=black!4,colframe=black!25}
+
+\title{\textbf{电池涂层缺陷生成：复合 Prompt Agent 智能体\\工作原理详解报告}}
+\author{Battery Defect Constrained Generation}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{plainbox}
+\textbf{一句话总览：}我们做了一个会\textbf{自我评估、自我纠错}的"智能体"。它给一张正常的电池涂层照片，在指定位置"种"出一个逼真的缺陷；每生成一次就自动打分，如果缺陷不够好，它会\textbf{诊断原因、换一套更合适的提示词和参数、再生成}，直到达标或用完尝试次数。结果是：衡量"缺陷位置准不准"的指标（Mask-IoU）从历史的 \textbf{0.24--0.28} 提升到 \textbf{0.55--0.59}，约 \textbf{2 倍}。
+\end{plainbox}
+
+\section{这件事要解决什么问题（写给外行）}
+
+训练一个"自动找缺陷"的 AI，需要大量\textbf{带缺陷的样本照片}。但真实产线上缺陷很少、收集很慢。于是我们换个思路：拿\textbf{大量正常照片}，用图像生成模型在指定位置"画"出逼真的缺陷，凭空造出训练数据。
+
+具体做法叫 \textbf{inpaint（局部重绘）}：给模型三样东西——
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{正常涂层图}：要被"动手术"的底图；
+  \item \textbf{参考缺陷图}：一张真实有缺陷的照片，告诉模型"我要的缺陷长这样"；
+  \item \textbf{掩码 mask}：一张黑白图，白色区域＝允许修改的位置，黑色＝必须保持原样。
+\end{itemize}
+
+模型只在白色区域里作画，其它地方不许动。这样既造出了缺陷，又保留了真实的涂层背景。
+
+\section{为什么以前的做法效果不好（关键诊断）}
+
+我们先试了四套"精心写的提示词"策略，但衡量质量的核心指标始终上不去。这里有两个外行也要懂的指标：
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Mask-IoU（位置重合度）}：模型实际改动的区域，与我们要求的 mask 区域，重合得有多好。1 表示完全重合，0 表示完全没对上。它同时惩罚"该画的地方没画"和"不该画的地方乱画"。
+  \item \textbf{\code{inside\_mae}（缺陷明显程度）}：mask 内部，生成图相对正常图的平均改动量（灰度 0--255）。数字越大＝缺陷越明显。
+\end{itemize}
+
+\begin{keybox}{诊断结论：模型"几乎没下笔"}
+真实参考缺陷相对正常图的改动量 \code{inside\_mae}$\approx$\textbf{21}；而过去生成结果只有 \textbf{1--3}。
+也就是说，模型在该画缺陷的地方\textbf{几乎什么都没改}，画出来的"缺陷"淡到看不见，自然位置也对不上，IoU 只有 0.24--0.28。
+\textbf{问题不在模型没能力（21 是它够得着的），而在提示词/参数没把它逼出来。}
+\end{keybox}
+
+\section{核心思路：从"碰运气写提示词"到"会纠错的智能体"}
+
+过去是人写一句提示词、生成一次、好不好全凭运气。我们把它升级成一个\textbf{闭环智能体}，就像学生做题的过程：
+
+\begin{center}
+\textbf{答题（生成）$\rightarrow$ 批改（评估打分）$\rightarrow$ 找错因（诊断）$\rightarrow$ 订正（换提示词/参数）$\rightarrow$ 重考（重生成）}
+\end{center}
+
+它每张图最多"重考" 4--6 次，并从所有尝试里挑\textbf{最好的一次}交卷。下面对照流程图逐步讲清每个环节\textbf{为什么有用}。
+
+\section{工作流逐步详解（对照流程图）}
+
+\subsection{第 1 步：先算"满分线"（Measure IoU ceiling）}
+不同图片的"理论最高分"不一样（缺陷大小、形状不同）。所以我们先做一件聪明事：\textbf{把真实缺陷原样"贴"进 mask}，用完全相同的尺子打分，得到这张图\textbf{能拿到的最高 IoU（ceiling，满分线）}。然后把\textbf{目标定为 0.7$\times$满分线}。
+
+\emph{为什么有用：}避免对"天生就拿不到高分"的图死磕，让"达标/不达标"的判断对每张图都公平。
+
+\subsection{第 2 步：自适应提示策略（Adaptive Prompt Policy）}
+这是最关键的一步。它一次给出三样东西：
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{正向描述}：按缺陷类型写形态（如"细的暗色表面裂纹"）＋可见度措辞（从"匹配参考对比度"到"最大化可见度、强对比、清晰边界"分档加强）。
+  \item \textbf{生成参数}：guidance、真实 CFG 强度、步数、mask 收缩、随机种子。
+  \item \textbf{对比式负向提示（核心杠杆）}：负向 prompt 写成"干净、无缺陷、光滑均匀的涂层"。
+\end{enumerate}
+
+\begin{keybox}{为什么"对比式负向提示"是制胜关键}
+图像模型有一种机制叫 \textbf{CFG}：你告诉它"\textbf{不要}什么"，它就会朝\textbf{相反方向}用力。
+过去的负向提示写的是"不要卡通、不要文字"——对"画出缺陷"毫无帮助。
+我们改成"\textbf{不要画成干净无缺陷的涂层}"，于是 CFG 像一股\textbf{推背力}，把生成结果\textbf{推离"正常"、推向"有缺陷"}。
+实测：开启这一招后，单张图 \code{inside\_mae} 从 1.3 跳到 \textbf{52}，IoU 从 0.19 跳到 \textbf{0.63}——这正是过去缺的那一脚。
+\end{keybox}
+
+此外还挂了一个\textbf{可选的 VLM（看图模型）评论员}：能加载时让它看生成图后改写提示词；本机没有就\textbf{自动回退到纯规则}（即"混合 hybrid"模式），保证流程始终能跑。
+
+\subsection{第 3 步：FLUX Kontext 生成}
+用 \code{FLUX.1-Kontext-dev} 局部重绘管线，按上一步给定的提示词＋参数，在 mask 内生成缺陷。
+
+\subsection{第 4 步：三把尺子评估（Evaluate）}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{diff-IoU}：缺陷\textbf{位置}对不对（与历史口径完全一致，保证可比）。
+  \item \textbf{\code{inside\_mae}}：缺陷\textbf{够不够明显}。
+  \item \textbf{outside SSIM}：mask\textbf{外面有没有被破坏}（越接近 1 越好，说明只动了该动的地方）。
+\end{itemize}
+
+\subsection{判定与纠错：智能体的"对症下药"}
+若 IoU 达标\textbf{且}外部结构没被破坏，就\textbf{收工}。否则\textbf{诊断病因}并对症升级：
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{太弱（weak）}：缺陷太淡 $\rightarrow$ 提高强度档（更强可见度措辞 + 更大 CFG/步数）。
+  \item \textbf{溢出（overflow）}：改动跑到 mask 外 $\rightarrow$ 收紧编辑区、强调"只在 mask 内画"，但\textbf{保留}已得到的强度。
+  \item \textbf{错位（mislocated）}：画了但没落在 mask 里 $\rightarrow$ 收紧编辑区 + 换随机种子。
+\end{itemize}
+
+\subsection{选最优 + 早停（Best-of-N）}
+每次尝试都打一个\textbf{复合分数}（以 IoU 为主，对破坏周围结构的结果扣分）。最终从全部尝试里挑\textbf{分数最高}的那次输出；一旦中途达标就提前停止，省算力。
+
+\section{真实案例走查：它是怎么一步步变好的}
+
+下面是数据集中真实样本 \code{sample\_026}（裂纹缺陷，满分线 0.982，目标 0.687）的五次尝试。外行只看这张表，就能直观看到智能体如何"越改越好"：
+
+\begin{center}
+\small
+\begin{tabular}{clccccll}
+\toprule
+尝试 & 参数(g/cfg/步数/编辑区) & \code{inside\_mae} & 位置IoU & 外部SSIM & 诊断 & 智能体的处理 \\
+\midrule
+0 & 3.5 / 2.0 / 32 / 3 & 0.6 & 0.093 & 0.998 & 太弱 & 提高强度 \\
+1 & 4.0 / 3.0 / 40 / 3 & 0.7 & 0.153 & 0.998 & 太弱 & 再提高强度 \\
+2 & 4.5 / 4.0 / 48 / 3 & 24.8 & 0.432 & 0.996 & 错位 & 收紧编辑区 \\
+\textbf{3} & \textbf{4.5 / 4.0 / 48 / 2} & \textbf{11.0} & \textbf{0.623} & \textbf{0.997} & 错位 & \textbf{采纳（最优）} \\
+4 & 4.5 / 4.0 / 48 / 1 & 1.3 & 0.128 & 0.998 & 太弱 & 编辑区过窄，崩塌 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+解读：前两次缺陷淡到几乎没有（\code{inside\_mae}<1，IoU 很低）；第 2 次随着强度升到顶档，缺陷"画出来了"（\code{inside\_mae} 24.8，IoU 0.43）但位置略偏；第 3 次把编辑区稍微收紧，IoU 升到 \textbf{0.623}；第 4 次编辑区收得过窄，反而把缺陷"挤没了"。\textbf{正是"自动选最优"这一步保住了第 3 次的好结果}——这说明闭环 + best-of-N 缺一不可。最终该图从首发 0.093 提升到采纳 \textbf{0.623}。
+
+\section{为什么要并行（显存利用）}
+单个 FLUX 管线只用约 36\,GB，占整块 GPU（143\,GB）的约 1/4，太浪费。我们把任务\textbf{分片到 3 个并行 worker}，各自独立跑一条管线，显存利用率从 \textbf{25\% 提升到约 73\%}（104.9/143\,GB），整体吞吐约 \textbf{2 倍}；全部跑完后\textbf{自动合并}各 worker 的结果与汇总。
+
+\section{结果与意义}
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+方法（n20 同一批图，同口径 Mask-IoU） & 得分 \\
+\midrule
+历史 reference\_calibrated\_v3 & 0.240 \\
+历史 typed & 0.245 \\
+历史 strong\_edit & 0.284 \\
+\midrule
+\textbf{复合 Agent（n20）} & \textbf{0.593} \\
+\textbf{复合 Agent（n48 并行）} & \textbf{0.552} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+n48 关键指标：首发平均 IoU 0.435 $\rightarrow$ 采纳 \textbf{0.589}；达到各图满分线的 \textbf{71\%}；达标率（$\geq0.7\times$满分线）\textbf{46\%}；平均每图 \textbf{3.3} 次尝试；\textbf{48 张里有 29 张}被纠错后超过了首发结果；外部 SSIM \textbf{0.995}（周围几乎没被破坏）。
+
+\emph{意义：}更明显、更准位的合成缺陷，意味着\textbf{给下游缺陷检测器提供了质量高得多的训练样本}，且全流程自动、可复现、可扩展。
+
+\section{局限与下一步}
+当前主指标 diff-IoU 倾向于奖励"把 mask 填满的改动"，因此智能体有时会把缺陷做得偏强、略微溢出（已用 SSIM 扣分来平衡）。下一步可引入与参考缺陷 \code{inside\_mae} \textbf{匹配}的"真实感联合指标"，在\textbf{高 IoU} 与\textbf{真实感}之间取得更好平衡。
+
+\section*{附：名词小词典}
+\begin{description}[leftmargin=2em,style=nextline]
+  \item[Inpaint（局部重绘）] 只在指定区域内重新生成内容，其余保持不变。
+  \item[Mask（掩码）] 黑白图，白＝可改、黑＝保留。
+  \item[IoU（交并比）] 两个区域重合程度，0--1，越大越准。
+  \item[\code{inside\_mae}] mask 内平均改动量，衡量缺陷明显程度。
+  \item[SSIM（结构相似度）] 两图相似程度，越接近 1 越像（这里用来确认没破坏 mask 外区域）。
+  \item[CFG / 负向提示] "告诉模型不要什么"，模型会朝相反方向用力；我们用它把图推向"有缺陷"。
+  \item[Ceiling（满分线）] 把真实缺陷原样贴入 mask 能拿到的最高 IoU，用于设定每图目标。
+  \item[Best-of-N] 多次尝试里挑最好的一次输出。
+  \item[VLM] 能"看图说话"的视觉语言模型；本项目作为可选评论员，缺失则自动回退规则。
+\end{description}
+
+\end{document}

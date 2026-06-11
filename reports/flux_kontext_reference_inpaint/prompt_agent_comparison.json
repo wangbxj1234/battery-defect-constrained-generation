@@ -1,0 +1,36 @@
+{
+  "protocol": "evaluate_inpaint_generation detector mean_mask_iou, n20 replay set (same pairs)",
+  "historical": {
+    "reference_calibrated_v3": 0.2403,
+    "typed": 0.2448,
+    "strong_edit": 0.2836
+  },
+  "prompt_agent_n20": 0.5927,
+  "prompt_agent_n48_parallel": 0.5523,
+  "agent_summary_n20": {
+    "num_samples": 20,
+    "manifest": "data/generated/flux_kontext_prompt_agent_n20/agent_manifest.json",
+    "gallery": "data/generated/flux_kontext_prompt_agent_n20/agent_gallery.html",
+    "ceiling_ratio": 0.7,
+    "mean_first_attempt_iou": 0.49179,
+    "mean_accepted_iou": 0.628471,
+    "mean_mask_iou_with_diff": 0.60822,
+    "mean_ceiling": 0.948544,
+    "mean_ceiling_normalized_iou": 0.672499,
+    "reach_rate": 0.2,
+    "mean_attempts": 4.25
+  },
+  "agent_summary_n48": {
+    "num_samples": 48,
+    "manifest": "data/generated/flux_kontext_prompt_agent_n48/agent_manifest.json",
+    "gallery": "data/generated/flux_kontext_prompt_agent_n48/agent_gallery.html",
+    "ceiling_ratio": 0.7,
+    "mean_first_attempt_iou": 0.435095,
+    "mean_accepted_iou": 0.588853,
+    "mean_mask_iou_with_diff": 0.574567,
+    "mean_ceiling": 0.860771,
+    "mean_ceiling_normalized_iou": 0.710893,
+    "reach_rate": 0.458333,
+    "mean_attempts": 3.291667
+  }
+}

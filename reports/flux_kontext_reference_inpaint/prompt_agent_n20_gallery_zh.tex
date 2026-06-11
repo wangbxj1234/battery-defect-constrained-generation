@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1.6cm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\title{FLUX Kontext 参考缺陷迁移实验}
+\author{Normal + Reference Defect + Mask $\rightarrow$ 生成缺陷}
+\date{\today}
+\begin{document}
+\maketitle
+\section*{实验范式}
+使用 \texttt{FluxKontextInpaintPipeline}（\texttt{FLUX.1-Kontext-dev}），输入为：\textbf{Normal 目标图}、\textbf{真实缺陷参考图}（\texttt{image\_reference}）、\textbf{编辑 mask} 与文本 prompt。
+不再使用左右拼图 side-by-side 伪参考方案。
+\textbf{Prompt profile}：\texttt{compound prompt agent (n20)}。
+\section*{汇总指标（20 样本）}
+Outside SSIM = 0.9933，Mask IoU = 0.5927，Inside peak score = 1.0000。
+\section*{如何阅读每页}
+\begin{itemize}
+\item \textbf{Normal}：待编辑的正常涂层图
+\item \textbf{Mask}：白色区域为 Kontext 允许修改的位置（由参考缺陷 GT mask 对齐并轻微膨胀）
+\item \textbf{Reference}：真实缺陷参考图，作为视觉条件
+\item \textbf{Generated}：Kontext 在 Normal 上生成的缺陷结果
+\item \textbf{核心问题}：Generated 的 mask 内纹理/形态是否接近 Reference？
+\end{itemize}
+\newpage
+\subsection*{Sample 000 · seed=7252 · types=Surface\_Crack · normal=image\_1394 · ref=image\_1507}
+outside\_mae=0.548, inside\_mae=52.386, mask\_iou=0.617
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_000_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_000_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_000_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_000_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 001 · seed=7253 · types=Surface\_Crack · normal=image\_1995 · ref=image\_442}
+outside\_mae=0.878, inside\_mae=40.686, mask\_iou=0.588
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_001_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_001_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_001_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_001_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 002 · seed=8254 · types=Surface\_Crack+Pinhole · normal=image\_2022 · ref=image\_1391}
+outside\_mae=0.350, inside\_mae=8.315, mask\_iou=0.731
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_002_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_002_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_002_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_002_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 003 · seed=6255 · types=Surface\_Crack · normal=image\_1406 · ref=image\_2001}
+outside\_mae=0.495, inside\_mae=9.163, mask\_iou=0.547
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_003_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_003_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_003_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_003_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 004 · seed=5256 · types=Surface\_Crack · normal=image\_2136 · ref=image\_1242}
+outside\_mae=0.580, inside\_mae=22.702, mask\_iou=0.660
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_004_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_004_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_004_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_004_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 005 · seed=6257 · types=Surface\_Crack · normal=image\_57 · ref=image\_909}
+outside\_mae=0.862, inside\_mae=18.360, mask\_iou=0.664
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_005_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_005_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_005_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_005_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 006 · seed=7258 · types=Surface\_Crack · normal=image\_587 · ref=image\_1281}
+outside\_mae=0.443, inside\_mae=3.860, mask\_iou=0.525
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_006_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_006_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_006_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_006_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 007 · seed=8259 · types=Surface\_Crack+Pinhole · normal=image\_1915 · ref=image\_1434}
+outside\_mae=0.468, inside\_mae=36.690, mask\_iou=0.575
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_007_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_007_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_007_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_007_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 008 · seed=9260 · types=Surface\_Crack · normal=image\_2156 · ref=image\_653}
+outside\_mae=0.291, inside\_mae=8.105, mask\_iou=0.690
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_008_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_008_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_008_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_008_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 009 · seed=9261 · types=Surface\_Crack · normal=image\_447 · ref=image\_1005}
+outside\_mae=0.648, inside\_mae=4.260, mask\_iou=0.481
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_009_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_009_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_009_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_009_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 010 · seed=7262 · types=Surface\_Crack · normal=image\_1133 · ref=image\_850}
+outside\_mae=0.350, inside\_mae=13.085, mask\_iou=0.620
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_010_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_010_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_010_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_010_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 011 · seed=5263 · types=Surface\_Crack · normal=image\_2123 · ref=image\_524}
+outside\_mae=0.263, inside\_mae=9.652, mask\_iou=0.740
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_011_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_011_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_011_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_011_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 012 · seed=6264 · types=Surface\_Crack · normal=image\_638 · ref=image\_114}
+outside\_mae=0.603, inside\_mae=26.464, mask\_iou=0.643
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_012_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_012_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_012_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_012_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 013 · seed=9265 · types=Surface\_Crack · normal=image\_1390 · ref=image\_1043}
+outside\_mae=0.415, inside\_mae=32.705, mask\_iou=0.583
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_013_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_013_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_013_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_013_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 014 · seed=6266 · types=Surface\_Crack · normal=image\_1741 · ref=image\_661}
+outside\_mae=0.799, inside\_mae=8.513, mask\_iou=0.721
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_014_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_014_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_014_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_014_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 015 · seed=7267 · types=Surface\_Crack · normal=image\_519 · ref=image\_1502}
+outside\_mae=0.489, inside\_mae=10.309, mask\_iou=0.292
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_015_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_015_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_015_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_015_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 016 · seed=5268 · types=Surface\_Crack · normal=image\_2073 · ref=image\_899}
+outside\_mae=0.384, inside\_mae=7.527, mask\_iou=0.662
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_016_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_016_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_016_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_016_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 017 · seed=7269 · types=Surface\_Crack · normal=image\_1726 · ref=image\_802}
+outside\_mae=0.618, inside\_mae=23.038, mask\_iou=0.649
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_017_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_017_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_017_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_017_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 018 · seed=5270 · types=Surface\_Crack+Pinhole · normal=image\_1313 · ref=image\_30}
+outside\_mae=1.161, inside\_mae=7.792, mask\_iou=0.521
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_018_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_018_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_018_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_018_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\subsection*{Sample 019 · seed=6271 · types=Surface\_Crack · normal=image\_1582 · ref=image\_595}
+outside\_mae=0.533, inside\_mae=8.024, mask\_iou=0.656
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_019_normal.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_019_mask_overlay.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_019_reference_defect.png} &
+\includegraphics[width=0.22\textwidth]{prompt_agent_n20_gallery_zh_assets/sample_019_generated.png} \\
+Normal & Mask overlay & Reference defect & Kontext generated \\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+\end{document}

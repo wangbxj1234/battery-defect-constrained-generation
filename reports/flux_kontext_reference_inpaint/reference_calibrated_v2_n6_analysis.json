@@ -1,0 +1,316 @@
+{
+  "summary": {
+    "default": {
+      "mean_inside_mae": 5.229789276917775,
+      "mean_iou": 0.44003746490570367,
+      "mean_outside_mae": 0.5176498492558798,
+      "wins_by_inside_mae": 0
+    },
+    "typed": {
+      "mean_inside_mae": 5.335662494103114,
+      "mean_iou": 0.30661869695682265,
+      "mean_outside_mae": 0.5394519368807474,
+      "wins_by_inside_mae": 2
+    },
+    "reference_calibrated_v1": {
+      "mean_inside_mae": 2.597203016281128,
+      "mean_iou": 0.24744740635284868,
+      "mean_outside_mae": 0.5224545747041702,
+      "wins_by_inside_mae": 0
+    },
+    "reference_calibrated_v2": {
+      "mean_inside_mae": 5.118957718213399,
+      "mean_iou": 0.44971745594745444,
+      "mean_outside_mae": 0.5048335095246633,
+      "wins_by_inside_mae": 4
+    }
+  },
+  "rows": [
+    {
+      "idx": "000",
+      "types": "Surface_Crack",
+      "mask_fraction": 0.034384765625,
+      "reference_inside_mae": 7.836788654327393,
+      "default_inside_mae": 6.07564115524292,
+      "default_iou": 0.6565428109854604,
+      "typed_inside_mae": 0.6888194680213928,
+      "typed_iou": 0.12407488027862429,
+      "reference_calibrated_v1_inside_mae": 0.7591593265533447,
+      "reference_calibrated_v1_iou": 0.12397272250393425,
+      "reference_calibrated_v2_inside_mae": 6.077723979949951,
+      "reference_calibrated_v2_iou": 0.6631698788322355,
+      "best_by_inside_mae": "reference_calibrated_v2",
+      "v2_prompt": "Use the reference defect image as visual guidance. Add the same realistic Surface_Crack coating defect appearance to the masked region. Preserve unmasked coating texture, illumination, stripe direction, camera noise, and geometry. No text/artifacts.",
+      "v2_features": {
+        "reference_inside_mae": 7.836788654327393,
+        "reference_coverage_fraction": 0.30559500142005114,
+        "polarity": "dark",
+        "structure": "moderate local defect texture"
+      }
+    },
+    {
+      "idx": "001",
+      "types": "Surface_Crack",
+      "mask_fraction": 0.045247395833333336,
+      "reference_inside_mae": 8.871150970458984,
+      "default_inside_mae": 3.2116546630859375,
+      "default_iou": 0.4155195595108522,
+      "typed_inside_mae": 1.2074100971221924,
+      "typed_iou": 0.11108268849523566,
+      "reference_calibrated_v1_inside_mae": 0.9938849210739136,
+      "reference_calibrated_v1_iou": 0.08231173380035026,
+      "reference_calibrated_v2_inside_mae": 5.11820125579834,
+      "reference_calibrated_v2_iou": 0.4524118257261411,
+      "best_by_inside_mae": "reference_calibrated_v2",
+      "v2_prompt": "Use the reference defect image as visual guidance. Add the same realistic Surface_Crack coating defect appearance to the masked region. Preserve unmasked coating texture, illumination, stripe direction, camera noise, and geometry. No text/artifacts.",
+      "v2_features": {
+        "reference_inside_mae": 8.871150970458984,
+        "reference_coverage_fraction": 0.3130935251798561,
+        "polarity": "dark",
+        "structure": "moderate local defect texture"
+      }
+    },
+    {
+      "idx": "002",
+      "types": "Surface_Crack",
+      "mask_fraction": 0.022805989583333332,
+      "reference_inside_mae": 18.30559539794922,
+      "default_inside_mae": 1.0685126781463623,
+      "default_iou": 0.083422356026027,
+      "typed_inside_mae": 1.0239794254302979,
+      "typed_iou": 0.06835767593058927,
+      "reference_calibrated_v1_inside_mae": 1.060376763343811,
+      "reference_calibrated_v1_iou": 0.07457298820214826,
+      "reference_calibrated_v2_inside_mae": 1.2853268384933472,
+      "reference_calibrated_v2_iou": 0.09777825480304819,
+      "best_by_inside_mae": "reference_calibrated_v2",
+      "v2_prompt": "Copy Surface_Crack defect from reference into masked coating. Morphology: thin dark surface crack lines and hairline scratches. Clearly visible inside mask. Match reference contrast and width. Mask-only edit. Photorealistic.",
+      "v2_features": {
+        "reference_inside_mae": 18.30559539794922,
+        "reference_coverage_fraction": 0.32486440194119326,
+        "polarity": "bright",
+        "structure": "moderate fine defect texture"
+      }
+    },
+    {
+      "idx": "003",
+      "types": "Surface_Crack+Delamination",
+      "mask_fraction": 0.07527994791666667,
+      "reference_inside_mae": 63.93098831176758,
+      "default_inside_mae": 14.026333808898926,
+      "default_iou": 0.7299288898714122,
+      "typed_inside_mae": 17.798322677612305,
+      "typed_iou": 0.7372865864804592,
+      "reference_calibrated_v1_inside_mae": 10.406512260437012,
+      "reference_calibrated_v1_iou": 0.7240257311691226,
+      "reference_calibrated_v2_inside_mae": 11.12838363647461,
+      "reference_calibrated_v2_iou": 0.7208234597156398,
+      "best_by_inside_mae": "typed",
+      "v2_prompt": "Copy Surface_Crack+Delamination defect from reference into masked coating. Morphology: thin dark surface crack lines and hairline scratches; coating delamination strips and coating break bands. Clearly visible inside mask. Match reference contrast and width. Mask-only edit. Photorealistic.",
+      "v2_features": {
+        "reference_inside_mae": 63.93098831176758,
+        "reference_coverage_fraction": 0.30610568191645765,
+        "polarity": "bright",
+        "structure": "moderate local defect texture"
+      }
+    },
+    {
+      "idx": "004",
+      "types": "Surface_Crack+Pinhole",
+      "mask_fraction": 0.017916666666666668,
+      "reference_inside_mae": 17.105195999145508,
+      "default_inside_mae": 1.2634447813034058,
+      "default_iou": 0.2543859649122807,
+      "typed_inside_mae": 10.183684349060059,
+      "typed_iou": 0.5663187195546276,
+      "reference_calibrated_v1_inside_mae": 1.2556322813034058,
+      "reference_calibrated_v1_iou": 0.2533990736590468,
+      "reference_calibrated_v2_inside_mae": 1.263989806175232,
+      "reference_calibrated_v2_iou": 0.25784853444427913,
+      "best_by_inside_mae": "typed",
+      "v2_prompt": "Copy Surface_Crack+Pinhole defect from reference into masked coating. Morphology: thin dark surface crack lines and hairline scratches; small round pinholes and circular voids. Clearly visible inside mask. Match reference contrast and width. Mask-only edit. Photorealistic.",
+      "v2_features": {
+        "reference_inside_mae": 17.105195999145508,
+        "reference_coverage_fraction": 0.3190406976744186,
+        "polarity": "dark",
+        "structure": "moderate fine defect texture"
+      }
+    },
+    {
+      "idx": "005",
+      "types": "Surface_Crack+Pinhole",
+      "mask_fraction": 0.14347981770833335,
+      "reference_inside_mae": 9.196678161621094,
+      "default_inside_mae": 5.733148574829102,
+      "default_iou": 0.500425208128189,
+      "typed_inside_mae": 1.1117589473724365,
+      "typed_iou": 0.23259163100139957,
+      "reference_calibrated_v1_inside_mae": 1.1076525449752808,
+      "reference_calibrated_v1_iou": 0.22640218878248974,
+      "reference_calibrated_v2_inside_mae": 5.840120792388916,
+      "reference_calibrated_v2_iou": 0.506272782163383,
+      "best_by_inside_mae": "reference_calibrated_v2",
+      "v2_prompt": "Use the reference defect image as visual guidance. Add the same realistic Surface_Crack+Pinhole coating defect appearance to the masked region. Preserve unmasked coating texture, illumination, stripe direction, camera noise, and geometry. No text/artifacts.",
+      "v2_features": {
+        "reference_inside_mae": 9.196678161621094,
+        "reference_coverage_fraction": 0.3174898473126574,
+        "polarity": "bright",
+        "structure": "moderate broad defect texture"
+      }
+    }
+  ],
+  "image_checks": {
+    "default": [
+      {
+        "path": "data/generated/flux_kontext_reference_inpaint_seed5252_n6/generated/sample_000_generated.png",
+        "min": 77,
+        "max": 180,
+        "std": 12.383614099399136
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_inpaint_seed5252_n6/generated/sample_001_generated.png",
+        "min": 98,
+        "max": 179,
+        "std": 15.914684776837504
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_inpaint_seed5252_n6/generated/sample_002_generated.png",
+        "min": 103,
+        "max": 181,
+        "std": 13.996138601059744
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_inpaint_seed5252_n6/generated/sample_003_generated.png",
+        "min": 68,
+        "max": 223,
+        "std": 15.668503022475962
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_inpaint_seed5252_n6/generated/sample_004_generated.png",
+        "min": 102,
+        "max": 166,
+        "std": 11.163969758125658
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_inpaint_seed5252_n6/generated/sample_005_generated.png",
+        "min": 80,
+        "max": 194,
+        "std": 13.08441664024465
+      }
+    ],
+    "typed": [
+      {
+        "path": "data/generated/flux_kontext_typed_replay_n6/generated/sample_000_generated.png",
+        "min": 98,
+        "max": 180,
+        "std": 12.338015289805478
+      },
+      {
+        "path": "data/generated/flux_kontext_typed_replay_n6/generated/sample_001_generated.png",
+        "min": 99,
+        "max": 179,
+        "std": 15.89223004164496
+      },
+      {
+        "path": "data/generated/flux_kontext_typed_replay_n6/generated/sample_002_generated.png",
+        "min": 103,
+        "max": 181,
+        "std": 14.033705050813078
+      },
+      {
+        "path": "data/generated/flux_kontext_typed_replay_n6/generated/sample_003_generated.png",
+        "min": 70,
+        "max": 224,
+        "std": 16.424028294660886
+      },
+      {
+        "path": "data/generated/flux_kontext_typed_replay_n6/generated/sample_004_generated.png",
+        "min": 91,
+        "max": 253,
+        "std": 11.605981473296254
+      },
+      {
+        "path": "data/generated/flux_kontext_typed_replay_n6/generated/sample_005_generated.png",
+        "min": 100,
+        "max": 182,
+        "std": 12.770295821196893
+      }
+    ],
+    "reference_calibrated_v1": [
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_replay_n6/generated/sample_000_generated.png",
+        "min": 97,
+        "max": 180,
+        "std": 12.328452988597817
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_replay_n6/generated/sample_001_generated.png",
+        "min": 98,
+        "max": 179,
+        "std": 15.896951933643287
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_replay_n6/generated/sample_002_generated.png",
+        "min": 103,
+        "max": 181,
+        "std": 14.010610370391865
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_replay_n6/generated/sample_003_generated.png",
+        "min": 69,
+        "max": 213,
+        "std": 14.98198220607829
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_replay_n6/generated/sample_004_generated.png",
+        "min": 102,
+        "max": 166,
+        "std": 11.155527688927092
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_replay_n6/generated/sample_005_generated.png",
+        "min": 100,
+        "max": 182,
+        "std": 12.736244359219254
+      }
+    ],
+    "reference_calibrated_v2": [
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_v2_replay_n6/generated/sample_000_generated.png",
+        "min": 78,
+        "max": 180,
+        "std": 12.377271788358774
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_v2_replay_n6/generated/sample_001_generated.png",
+        "min": 62,
+        "max": 180,
+        "std": 16.02598502691486
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_v2_replay_n6/generated/sample_002_generated.png",
+        "min": 71,
+        "max": 181,
+        "std": 13.996179011019992
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_v2_replay_n6/generated/sample_003_generated.png",
+        "min": 69,
+        "max": 212,
+        "std": 14.945968924552925
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_v2_replay_n6/generated/sample_004_generated.png",
+        "min": 102,
+        "max": 166,
+        "std": 11.170757713186605
+      },
+      {
+        "path": "data/generated/flux_kontext_reference_calibrated_v2_replay_n6/generated/sample_005_generated.png",
+        "min": 79,
+        "max": 196,
+        "std": 13.096781888223878
+      }
+    ]
+  }
+}

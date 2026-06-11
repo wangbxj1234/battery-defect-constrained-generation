@@ -1,0 +1,6 @@
+{
+  "manifest": "data/generated/flux_kontext_prompt_agent_n48/agent_manifest.json",
+  "metrics": "reports/flux_kontext_reference_inpaint/eval_prompt_agent_n48/metrics.json",
+  "gallery": "reports/flux_kontext_reference_inpaint/eval_prompt_agent_n48/gallery.html",
+  "num_samples": 48
+}

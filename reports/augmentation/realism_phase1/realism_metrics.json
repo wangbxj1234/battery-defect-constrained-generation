@@ -1,0 +1,2377 @@
+{
+  "real_vs_real_lpips_baseline": {
+    "n": 200,
+    "mean": 0.4803344704210758,
+    "median": 0.48621298372745514,
+    "std": 0.1344415732814003,
+    "p10": 0.2859915137290955,
+    "p90": 0.6359430313110351,
+    "min": 0.18117442727088928,
+    "max": 0.8380028009414673
+  },
+  "real_pool_size": 84,
+  "datasets": [
+    {
+      "name": "before",
+      "root": "data/generated/flux_kontext_augmented_n36x5",
+      "num_variants": 180,
+      "lpips_stats": {
+        "n": 180,
+        "mean": 0.15348862222222218,
+        "median": 0.10404,
+        "std": 0.15586521061403436,
+        "p10": 0.0071043,
+        "p90": 0.3895635999999999,
+        "min": 0.002562,
+        "max": 0.61782
+      },
+      "fid": 176.4735627719975,
+      "kid_mean": 0.048905096372660696,
+      "kid_std": 0.008555593436980109
+    }
+  ],
+  "per_variant": {
+    "before": [
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1095_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1095.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          79,
+          166,
+          282,
+          232
+        ],
+        "lpips": 0.16831,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1095_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1095.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          392,
+          85,
+          156,
+          91
+        ],
+        "lpips": 0.007062,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1095_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1095.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          372,
+          378,
+          75,
+          95
+        ],
+        "lpips": 0.024434,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1095_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1095.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          152,
+          42,
+          424,
+          359
+        ],
+        "lpips": 0.198563,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1095_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1095.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          6,
+          639,
+          168
+        ],
+        "lpips": 0.304775,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1205_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1205.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          337,
+          0,
+          239,
+          437
+        ],
+        "lpips": 0.365375,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1205_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1205.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          508,
+          102,
+          82,
+          367
+        ],
+        "lpips": 0.065079,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1205_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1205.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          137,
+          50,
+          367,
+          279
+        ],
+        "lpips": 0.003314,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1205_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1205.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          1,
+          242,
+          639,
+          168
+        ],
+        "lpips": 0.016861,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1205_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1205.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          176,
+          30,
+          82,
+          367
+        ],
+        "lpips": 0.220544,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1390_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1390.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          143,
+          260,
+          91,
+          156
+        ],
+        "lpips": 0.076095,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1390_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1390.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          79,
+          292,
+          45,
+          57
+        ],
+        "lpips": 0.565599,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1390_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1390.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          320,
+          433,
+          29,
+          36
+        ],
+        "lpips": 0.417378,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1390_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1390.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          119,
+          306,
+          226,
+          122
+        ],
+        "lpips": 0.292152,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1390_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1390.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          222,
+          196,
+          29,
+          59
+        ],
+        "lpips": 0.088826,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1413_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1413.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          73,
+          71,
+          311,
+          396
+        ],
+        "lpips": 0.025971,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1413_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1413.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          14,
+          169,
+          623,
+          205
+        ],
+        "lpips": 0.133704,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1413_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1413.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          267,
+          52,
+          180,
+          418
+        ],
+        "lpips": 0.192045,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1413_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1413.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          285,
+          32,
+          260,
+          158
+        ],
+        "lpips": 0.074698,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1413_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1413.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          325,
+          267,
+          61,
+          69
+        ],
+        "lpips": 0.487788,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1673_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1673.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          262,
+          392,
+          90,
+          54
+        ],
+        "lpips": 0.037102,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1673_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1673.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          171,
+          69,
+          69,
+          61
+        ],
+        "lpips": 0.327427,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1673_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1673.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          487,
+          117,
+          131,
+          68
+        ],
+        "lpips": 0.031216,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1673_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1673.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          465,
+          54,
+          57,
+          45
+        ],
+        "lpips": 0.61782,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1673_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1673.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          423,
+          210,
+          156,
+          91
+        ],
+        "lpips": 0.011711,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1840_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1840.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          97,
+          291,
+          105,
+          97
+        ],
+        "lpips": 0.009307,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1840_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1840.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          235,
+          15,
+          367,
+          279
+        ],
+        "lpips": 0.005206,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1840_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1840.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          49,
+          48,
+          448,
+          336
+        ],
+        "lpips": 0.015943,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1840_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1840.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          73,
+          197,
+          36,
+          29
+        ],
+        "lpips": 0.551542,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1840_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1840.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          61,
+          32,
+          332,
+          430
+        ],
+        "lpips": 0.033541,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1915_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1915.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          406,
+          36,
+          45,
+          57
+        ],
+        "lpips": 0.381776,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1915_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1915.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          19,
+          142,
+          551,
+          248
+        ],
+        "lpips": 0.130068,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1915_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1915.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          75,
+          239,
+          33,
+          98
+        ],
+        "lpips": 0.20916,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1915_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1915.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          261,
+          31,
+          181,
+          441
+        ],
+        "lpips": 0.116395,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_1915_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1915.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          308,
+          326,
+          71,
+          100
+        ],
+        "lpips": 0.15658,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2073_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2073.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          18,
+          121,
+          38,
+          36
+        ],
+        "lpips": 0.201863,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2073_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2073.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          44,
+          176,
+          523,
+          274
+        ],
+        "lpips": 0.361121,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2073_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2073.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          0,
+          346,
+          131,
+          68
+        ],
+        "lpips": 0.028479,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2073_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2073.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          600,
+          86,
+          33,
+          98
+        ],
+        "lpips": 0.050364,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2073_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2073.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          253,
+          191,
+          168,
+          140
+        ],
+        "lpips": 0.008332,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2136_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2136.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          306,
+          296,
+          61,
+          97
+        ],
+        "lpips": 0.146992,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2136_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2136.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          32,
+          145,
+          97,
+          50
+        ],
+        "lpips": 0.126772,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2136_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2136.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          409,
+          153,
+          158,
+          260
+        ],
+        "lpips": 0.104702,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2136_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2136.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          441,
+          63,
+          54,
+          46
+        ],
+        "lpips": 0.406408,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_2136_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2136.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          363,
+          403,
+          92,
+          49
+        ],
+        "lpips": 0.156919,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_286_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_286.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          221,
+          203,
+          84,
+          51
+        ],
+        "lpips": 0.030077,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_286_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_286.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          158,
+          42,
+          239,
+          437
+        ],
+        "lpips": 0.341539,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_286_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_286.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          286,
+          4,
+          232,
+          282
+        ],
+        "lpips": 0.090119,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_286_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_286.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          1,
+          197,
+          639,
+          168
+        ],
+        "lpips": 0.024546,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_286_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_286.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          110,
+          175,
+          140,
+          168
+        ],
+        "lpips": 0.007856,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_469_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_469.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          462,
+          234,
+          97,
+          105
+        ],
+        "lpips": 0.063938,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_469_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_469.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          125,
+          72,
+          122,
+          226
+        ],
+        "lpips": 0.008299,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_469_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_469.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          5,
+          180,
+          623,
+          205
+        ],
+        "lpips": 0.20033,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_469_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_469.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          117,
+          82,
+          313,
+          361
+        ],
+        "lpips": 0.007119,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_469_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_469.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          232,
+          78,
+          54,
+          90
+        ],
+        "lpips": 0.090394,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_57_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_57.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          256,
+          1,
+          321,
+          465
+        ],
+        "lpips": 0.137287,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_57_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_57.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          275,
+          40,
+          307,
+          435
+        ],
+        "lpips": 0.008337,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_57_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_57.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          281,
+          105,
+          357,
+          288
+        ],
+        "lpips": 0.025131,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_57_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_57.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          503,
+          125,
+          59,
+          29
+        ],
+        "lpips": 0.18194,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p0/images/image_57_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_57.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          56,
+          111,
+          414,
+          369
+        ],
+        "lpips": 0.107664,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1133_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1133.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          259,
+          640,
+          175
+        ],
+        "lpips": 0.048796,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1133_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1133.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          121,
+          640,
+          156
+        ],
+        "lpips": 0.277622,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1133_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1133.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          525,
+          191,
+          46,
+          54
+        ],
+        "lpips": 0.292357,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1133_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1133.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          167,
+          41,
+          61,
+          69
+        ],
+        "lpips": 0.225642,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1133_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1133.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          116,
+          59,
+          441,
+          181
+        ],
+        "lpips": 0.054157,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1313_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1313.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          223,
+          139,
+          91,
+          156
+        ],
+        "lpips": 0.023467,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1313_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1313.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          120,
+          310,
+          36,
+          29
+        ],
+        "lpips": 0.479007,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1313_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1313.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          254,
+          115,
+          97,
+          56
+        ],
+        "lpips": 0.204566,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1313_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1313.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          232,
+          295,
+          97,
+          50
+        ],
+        "lpips": 0.204777,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1313_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1313.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          50,
+          85,
+          551,
+          248
+        ],
+        "lpips": 0.04732,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1394_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1394.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          325,
+          200,
+          61,
+          97
+        ],
+        "lpips": 0.162689,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1394_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1394.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          86,
+          362,
+          156,
+          91
+        ],
+        "lpips": 0.083037,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1394_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1394.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          104,
+          639,
+          168
+        ],
+        "lpips": 0.192274,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1394_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1394.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          157,
+          30,
+          311,
+          396
+        ],
+        "lpips": 0.006117,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1394_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1394.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          59,
+          32,
+          414,
+          369
+        ],
+        "lpips": 0.103378,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1475_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1475.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          412,
+          140,
+          122,
+          226
+        ],
+        "lpips": 0.136469,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1475_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1475.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          56,
+          34,
+          435,
+          307
+        ],
+        "lpips": 0.280999,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1475_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1475.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          157,
+          37,
+          367,
+          279
+        ],
+        "lpips": 0.162344,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1475_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1475.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          129,
+          139,
+          327,
+          147
+        ],
+        "lpips": 0.082023,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1475_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1475.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          317,
+          170,
+          64,
+          63
+        ],
+        "lpips": 0.248855,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1726_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1726.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          482,
+          194,
+          101,
+          101
+        ],
+        "lpips": 0.009721,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1726_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1726.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          352,
+          37,
+          101,
+          101
+        ],
+        "lpips": 0.013658,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1726_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1726.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          467,
+          262,
+          41,
+          46
+        ],
+        "lpips": 0.216336,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1726_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1726.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          447,
+          297,
+          97,
+          61
+        ],
+        "lpips": 0.387692,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1726_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1726.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          237,
+          191,
+          102,
+          147
+        ],
+        "lpips": 0.048374,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1888_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1888.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          110,
+          95,
+          73,
+          304
+        ],
+        "lpips": 0.008371,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1888_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1888.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          10,
+          139,
+          623,
+          205
+        ],
+        "lpips": 0.004621,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1888_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1888.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          325,
+          414,
+          19,
+          64
+        ],
+        "lpips": 0.09463,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1888_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1888.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          439,
+          165,
+          57,
+          98
+        ],
+        "lpips": 0.037804,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1888_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1888.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          77,
+          49,
+          359,
+          424
+        ],
+        "lpips": 0.174774,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1995_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1995.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          42,
+          403,
+          92,
+          49
+        ],
+        "lpips": 0.05735,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1995_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1995.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          276,
+          640,
+          156
+        ],
+        "lpips": 0.022834,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1995_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1995.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          313,
+          640,
+          156
+        ],
+        "lpips": 0.260829,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1995_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1995.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          193,
+          92,
+          140,
+          168
+        ],
+        "lpips": 0.007418,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_1995_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1995.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          147,
+          39,
+          452,
+          178
+        ],
+        "lpips": 0.231129,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2100_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2100.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          251,
+          94,
+          361,
+          313
+        ],
+        "lpips": 0.112997,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2100_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2100.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          382,
+          168,
+          50,
+          47
+        ],
+        "lpips": 0.473697,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2100_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2100.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          9,
+          349,
+          57,
+          43
+        ],
+        "lpips": 0.060829,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2100_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2100.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          361,
+          43,
+          61,
+          69
+        ],
+        "lpips": 0.490189,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2100_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2100.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          406,
+          263,
+          92,
+          49
+        ],
+        "lpips": 0.285185,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2156_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2156.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          143,
+          237,
+          43,
+          57
+        ],
+        "lpips": 0.213448,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2156_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2156.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          157,
+          271,
+          260,
+          158
+        ],
+        "lpips": 0.008325,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2156_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2156.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          505,
+          183,
+          53,
+          102
+        ],
+        "lpips": 0.379758,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2156_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2156.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          11,
+          29,
+          452,
+          178
+        ],
+        "lpips": 0.008927,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_2156_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2156.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          97,
+          183,
+          449,
+          249
+        ],
+        "lpips": 0.006104,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_337_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_337.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          164,
+          157,
+          419,
+          240
+        ],
+        "lpips": 0.006661,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_337_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_337.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          126,
+          1,
+          239,
+          437
+        ],
+        "lpips": 0.176804,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_337_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_337.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          59,
+          8,
+          414,
+          369
+        ],
+        "lpips": 0.009126,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_337_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_337.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          308,
+          4,
+          298,
+          474
+        ],
+        "lpips": 0.142547,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_337_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_337.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          480,
+          279,
+          53,
+          106
+        ],
+        "lpips": 0.086348,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_504_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_504.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          522,
+          38,
+          19,
+          64
+        ],
+        "lpips": 0.072188,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_504_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_504.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          299,
+          369,
+          47,
+          49
+        ],
+        "lpips": 0.362021,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_504_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_504.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          293,
+          250,
+          64,
+          19
+        ],
+        "lpips": 0.410382,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_504_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_504.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          87,
+          286,
+          357,
+          77
+        ],
+        "lpips": 0.148041,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_504_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_504.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          298,
+          262,
+          75,
+          95
+        ],
+        "lpips": 0.345463,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_587_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_587.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          245,
+          270,
+          98,
+          83
+        ],
+        "lpips": 0.252597,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_587_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_587.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          161,
+          6,
+          298,
+          474
+        ],
+        "lpips": 0.041916,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_587_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_587.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          378,
+          86,
+          147,
+          327
+        ],
+        "lpips": 0.006763,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_587_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_587.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          215,
+          53,
+          140,
+          168
+        ],
+        "lpips": 0.110446,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p1/images/image_587_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_587.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          124,
+          0,
+          390,
+          381
+        ],
+        "lpips": 0.006661,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1162_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1162.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          275,
+          109,
+          147,
+          102
+        ],
+        "lpips": 0.01183,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1162_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1162.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          514,
+          24,
+          77,
+          357
+        ],
+        "lpips": 0.006455,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1162_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1162.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          21,
+          166,
+          54,
+          46
+        ],
+        "lpips": 0.410437,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1162_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1162.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          301,
+          329,
+          36,
+          38
+        ],
+        "lpips": 0.457786,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1162_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1162.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          223,
+          109,
+          63,
+          64
+        ],
+        "lpips": 0.488186,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1383_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1383.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          432,
+          299,
+          35,
+          57
+        ],
+        "lpips": 0.498055,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1383_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1383.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          209,
+          640,
+          175
+        ],
+        "lpips": 0.017941,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1383_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1383.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          17,
+          426,
+          64,
+          19
+        ],
+        "lpips": 0.512207,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1383_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1383.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          565,
+          124,
+          53,
+          102
+        ],
+        "lpips": 0.255475,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1383_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1383.jpg",
+        "class_name": "Delamination",
+        "bbox_xywh": [
+          203,
+          11,
+          229,
+          451
+        ],
+        "lpips": 0.004184,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1406_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1406.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          428,
+          217,
+          83,
+          98
+        ],
+        "lpips": 0.022061,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1406_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1406.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          521,
+          195,
+          45,
+          57
+        ],
+        "lpips": 0.090094,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1406_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1406.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          220,
+          91,
+          56,
+          79
+        ],
+        "lpips": 0.043915,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1406_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1406.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          302,
+          179,
+          92,
+          49
+        ],
+        "lpips": 0.347518,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1406_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1406.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          154,
+          114,
+          49,
+          92
+        ],
+        "lpips": 0.341126,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1582_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1582.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          229,
+          3,
+          298,
+          474
+        ],
+        "lpips": 0.116709,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1582_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1582.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          146,
+          89,
+          361,
+          313
+        ],
+        "lpips": 0.060805,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1582_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1582.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          169,
+          113,
+          84,
+          231
+        ],
+        "lpips": 0.271483,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1582_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1582.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          8,
+          219,
+          623,
+          205
+        ],
+        "lpips": 0.167746,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1582_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1582.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          152,
+          419,
+          90,
+          33
+        ],
+        "lpips": 0.02943,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1741_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1741.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          392,
+          100,
+          73,
+          304
+        ],
+        "lpips": 0.00913,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1741_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1741.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          442,
+          335,
+          49,
+          47
+        ],
+        "lpips": 0.536051,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1741_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1741.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          238,
+          259,
+          290,
+          174
+        ],
+        "lpips": 0.005338,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1741_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1741.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          57,
+          244,
+          327,
+          147
+        ],
+        "lpips": 0.007109,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1741_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1741.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          81,
+          23,
+          181,
+          441
+        ],
+        "lpips": 0.003516,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1899_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1899.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          37,
+          12,
+          181,
+          441
+        ],
+        "lpips": 0.002562,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1899_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1899.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          79,
+          73,
+          465,
+          321
+        ],
+        "lpips": 0.268446,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1899_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1899.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          445,
+          260,
+          29,
+          59
+        ],
+        "lpips": 0.315203,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1899_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1899.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          228,
+          639,
+          168
+        ],
+        "lpips": 0.029304,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_1899_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_1899.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          124,
+          88,
+          474,
+          298
+        ],
+        "lpips": 0.006854,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2022_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2022.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          477,
+          199,
+          154,
+          103
+        ],
+        "lpips": 0.009296,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2022_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2022.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          288,
+          4,
+          298,
+          474
+        ],
+        "lpips": 0.004421,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2022_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2022.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          173,
+          66,
+          288,
+          357
+        ],
+        "lpips": 0.020274,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2022_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2022.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          4,
+          40,
+          83,
+          98
+        ],
+        "lpips": 0.115491,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2022_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2022.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          6,
+          335,
+          634,
+          121
+        ],
+        "lpips": 0.012888,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2123_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2123.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          107,
+          640,
+          175
+        ],
+        "lpips": 0.025655,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2123_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2123.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          249,
+          162,
+          64,
+          63
+        ],
+        "lpips": 0.448151,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2123_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2123.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          2,
+          346,
+          61,
+          97
+        ],
+        "lpips": 0.309314,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2123_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2123.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          458,
+          80,
+          82,
+          367
+        ],
+        "lpips": 0.04305,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2123_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2123.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          4,
+          181,
+          634,
+          121
+        ],
+        "lpips": 0.188014,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2172_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2172.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          417,
+          283,
+          198,
+          119
+        ],
+        "lpips": 0.01724,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2172_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2172.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          54,
+          139,
+          419,
+          240
+        ],
+        "lpips": 0.30298,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2172_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2172.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          282,
+          272,
+          154,
+          103
+        ],
+        "lpips": 0.029637,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2172_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2172.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          297,
+          112,
+          154,
+          103
+        ],
+        "lpips": 0.010287,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_2172_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_2172.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          106,
+          172,
+          154,
+          103
+        ],
+        "lpips": 0.255362,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_447_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_447.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          216,
+          84,
+          105,
+          97
+        ],
+        "lpips": 0.01956,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_447_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_447.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          18,
+          0,
+          332,
+          430
+        ],
+        "lpips": 0.006752,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_447_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_447.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          71,
+          414,
+          369
+        ],
+        "lpips": 0.063793,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_447_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_447.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          282,
+          64,
+          46,
+          54
+        ],
+        "lpips": 0.57661,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_447_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_447.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          111,
+          269,
+          119,
+          198
+        ],
+        "lpips": 0.009632,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_519_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_519.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          89,
+          295,
+          365,
+          133
+        ],
+        "lpips": 0.105395,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_519_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_519.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          7,
+          114,
+          38,
+          43
+        ],
+        "lpips": 0.12697,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_519_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_519.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          57,
+          189,
+          71,
+          100
+        ],
+        "lpips": 0.215085,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_519_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_519.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          194,
+          109,
+          119,
+          198
+        ],
+        "lpips": 0.186073,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_519_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_519.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          558,
+          85,
+          64,
+          19
+        ],
+        "lpips": 0.178097,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_638_aug0.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_638.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          0,
+          312,
+          639,
+          168
+        ],
+        "lpips": 0.026975,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_638_aug1.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_638.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          161,
+          319,
+          106,
+          53
+        ],
+        "lpips": 0.022848,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_638_aug2.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_638.jpg",
+        "class_name": "unclassified",
+        "bbox_xywh": [
+          398,
+          61,
+          95,
+          156
+        ],
+        "lpips": 0.006559,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_638_aug3.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_638.jpg",
+        "class_name": "Pinhole",
+        "bbox_xywh": [
+          294,
+          66,
+          47,
+          50
+        ],
+        "lpips": 0.302888,
+        "manifest_lpips": null
+      },
+      {
+        "image": "data/generated/flux_kontext_augmented_n36x5/p2/images/image_638_aug4.png",
+        "source_clean_image": "data/processed/coatingvision_mvtec/train/good/image_638.jpg",
+        "class_name": "Surface_Crack",
+        "bbox_xywh": [
+          203,
+          72,
+          435,
+          307
+        ],
+        "lpips": 0.262944,
+        "manifest_lpips": null
+      }
+    ]
+  }
+}
